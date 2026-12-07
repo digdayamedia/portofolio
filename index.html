@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Erico Bangkit Nadeak — Portofolio</title>
+<meta name="description" content="Portofolio Erico Bangkit Nadeak: marcomm & konten, produksi event, videografi, dan keeper reptil. Bogor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== WARNA: ubah di sini ===== */
+:root{
+  --bg:#172D40;--bg-2:#1B3349;--line:rgba(216,201,179,.14);--forest:#344E41;--char:#303030;--accent-t:#D4874F;
+  --sage:#D8C9B3;--sage-dim:#6F8A78;--accent:#B66A38;
+  --text:#F1EADF;--muted:#A8A397;--soft:#D8C9B3;
+  --radius:14px;--max:1240px;
+  --sans:'Manrope',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}section[id]{scroll-margin-top:72px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(60% 50% at 75% 20%,rgba(216,201,179,.09),transparent 70%),radial-gradient(40% 40% at 10% 90%,rgba(182,106,56,.06),transparent 70%)}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+img,video{max-width:100%;display:block}
+.wrap{width:min(var(--max),92vw);margin-inline:auto;position:relative;z-index:1}
+.label{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.label b{color:var(--accent);font-weight:500}
+h1,h2,h3{font-weight:300;letter-spacing:-.025em;line-height:1.05}
+.two-tone em{font-style:normal;color:var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:.7rem;padding:.95rem 1.5rem;border-radius:8px;font-weight:500;font-size:.95rem;transition:.25s}
+.btn-primary{background:var(--sage);color:var(--bg)}
+.btn-primary:hover{background:var(--accent)}
+.btn-ghost{border-bottom:1px solid var(--line);border-radius:0;padding-inline:0}
+.btn-ghost:hover{color:var(--accent);border-color:var(--accent)}
+section{padding:7.5rem 0;border-top:1px solid var(--line)}
+
+/* Intro */
+#intro{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4rem;text-align:center;transition:opacity .8s,visibility .8s}
+#intro.hide{opacity:0;visibility:hidden}
+#intro h1{font-size:clamp(2.4rem,6vw,4rem)}
+#intro .mono{font-family:var(--mono);color:var(--sage)}
+#intro .enter{margin-top:1rem;display:flex;align-items:center;gap:1.2rem;padding:0 0 .6rem;border:0;border-bottom:1px solid var(--line);background:none;color:var(--text);font:400 1.15rem var(--sans);cursor:pointer}
+#intro .enter span{width:42px;height:42px;border-radius:50%;background:var(--accent);color:var(--bg);display:grid;place-items:center;transition:transform .3s}
+#intro .enter:hover span{transform:translateX(6px)}
+
+#intro .ask{font-size:1.05rem;color:var(--soft);margin-top:1rem}
+.paths{display:grid;grid-template-columns:repeat(4,minmax(0,170px));gap:.8rem}
+.paths button{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;color:var(--text);font:500 .98rem var(--sans);padding:1.1rem 1rem;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:.3rem;transition:.25s}
+.paths button b{font:500 .7rem var(--mono);color:var(--accent);letter-spacing:.1em}
+.paths button small{color:var(--muted);font-weight:400;font-size:.78rem;line-height:1.35}
+.paths button:hover{border-color:var(--accent);transform:translateY(-3px)}
+@media (max-width:760px){.paths{grid-template-columns:1fr 1fr;width:90vw}}
+.mode{display:none;align-items:center;gap:.5rem;font:500 .7rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sage);border:1px solid var(--line);border-radius:99px;padding:.35rem .5rem .35rem .8rem}
+.mode.on{display:inline-flex}
+.mode button{background:none;border:0;color:var(--accent);font:inherit;cursor:pointer;text-decoration:underline}
+.status{display:inline-flex;align-items:center;gap:.6rem;color:var(--sage)}
+.status i{width:8px;height:8px;border-radius:50%;background:#7fd18b;box-shadow:0 0 0 0 rgba(127,209,139,.6);animation:pulse2 2s infinite}
+@keyframes pulse2{70%{box-shadow:0 0 0 9px rgba(127,209,139,0)}100%{box-shadow:0 0 0 0 rgba(127,209,139,0)}}
+.card.pick{outline:1px solid var(--accent);outline-offset:-1px;background:#344E41}
+.card .wa{color:var(--accent)}
+.cv a.pick{border-color:var(--accent);color:var(--accent)}
+
+/* Studi kasus */
+.jobs{list-style:none;display:grid;gap:.35rem;margin-top:.2rem}.jobs li{position:relative;padding-left:1rem}.jobs b{color:var(--text);font-weight:600}.jobs li::before{content:'';position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:1px;background:var(--accent)}
+.case{display:grid;grid-template-columns:1fr 1.35fr;gap:4rem}
+.case-side{position:sticky;top:110px;align-self:start;border:1px solid var(--line);border-radius:var(--radius);padding:2.2rem;background:linear-gradient(160deg,#344E41,var(--bg-2) 70%)}
+.case-side h3{font-size:clamp(1.7rem,3vw,2.4rem);margin:.6rem 0 1.6rem}
+.case-side dl{display:grid;gap:1.1rem}
+.case-side dt{font:500 .68rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.case-side dd{color:var(--soft);font-size:.95rem}
+.case-side .big{font-size:clamp(3rem,6vw,4.6rem);font-weight:300;letter-spacing:-.05em;line-height:1;color:var(--accent);margin-top:1.6rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+.case-side .big small{display:block;font:400 .8rem var(--sans);letter-spacing:0;color:var(--muted);margin-top:.4rem}
+.tl{position:relative;padding-left:2.6rem}
+.tl::before,.tl .fill{content:"";position:absolute;left:6px;top:.4rem;bottom:0;width:2px;background:var(--line)}
+.tl .fill{background:var(--accent);bottom:auto;height:0;transition:height .15s linear}
+.tl-item{position:relative;padding-bottom:3.4rem}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:"";position:absolute;left:-2.6rem;top:.35rem;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--sage-dim);transition:.4s}
+.tl-item.lit::before{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 6px rgba(182,106,56,.15)}
+.tl-item .when{font:500 .78rem var(--mono);color:var(--accent);letter-spacing:.08em}
+.tl-item h4{font-size:1.45rem;font-weight:400;margin:.4rem 0 .6rem;letter-spacing:-.02em}
+.tl-item p{color:var(--muted);font-size:.95rem;max-width:34rem}
+.tl-item .ph-sm{margin-top:1.2rem;aspect-ratio:16/8;border-radius:12px;border:1px solid var(--line);position:relative;overflow:hidden}
+@media (max-width:960px){.case{grid-template-columns:1fr}.case-side{position:static}}
+
+/* Nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(23,45,64,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:.7rem;font-size:1.1rem;font-weight:500}
+.logo .mark{width:36px;height:36px;border-radius:8px;background:var(--sage);color:var(--bg);display:grid;place-items:center;font-size:.85rem;font-weight:600;letter-spacing:-.04em}
+nav ul{display:flex;gap:2rem;list-style:none;font-size:.92rem}
+nav ul a{color:var(--muted);transition:.2s}
+nav ul a:hover{color:var(--text)}
+nav .btn{padding:.65rem 1.1rem;background:var(--accent);color:var(--bg)}
+.burger{display:none;background:none;border:0;color:var(--text);font-size:1.5rem;cursor:pointer}
+
+/* Hero */
+.hero{padding:5rem 0 6rem;border-top:0}
+.hero-top{display:flex;justify-content:space-between;gap:1rem;padding-bottom:3rem;margin-bottom:4rem;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:4rem;align-items:center}
+.hero h1{font-size:clamp(2.8rem,6.2vw,5.4rem);margin:1.2rem 0 1.8rem}
+.hero p{max-width:31rem;color:var(--soft);font-size:1.08rem}
+.hero .actions{display:flex;gap:2rem;align-items:center;margin-top:2.4rem;flex-wrap:wrap}
+
+/* Orbit */
+.orbit{position:relative;aspect-ratio:1;width:min(100%,480px);margin-inline:auto}
+.orbit .tag{position:absolute;font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;color:var(--muted)}
+#orb3d{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+#orb3d:active{cursor:grabbing}
+.core{position:absolute;inset:36%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.core strong{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:400;letter-spacing:-.04em;line-height:1;color:var(--accent)}
+.core small{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;margin-top:.5rem;line-height:1.3;color:var(--sage)}
+.orbit .hint{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;color:var(--sage-dim);white-space:nowrap}
+.orbit-cap{margin-top:1.4rem;text-align:center;color:var(--muted);font-size:.95rem;min-height:3.2em;max-width:26rem;margin-inline:auto}
+
+/* Stats */
+.stats{padding:3.5rem 0}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
+.stat strong{display:block;font-size:clamp(2.4rem,4.5vw,3.6rem);font-weight:300;letter-spacing:-.04em;line-height:1}
+.stat strong sup{color:var(--accent);font-size:.5em}
+.stat span{color:var(--muted);font-size:.9rem}
+
+/* Section head */
+.head{display:grid;grid-template-columns:1fr 2fr;gap:3rem;margin-bottom:4rem}
+.head .label{padding-top:1rem;border-top:1px solid var(--line);align-self:start}
+.head h2{font-size:clamp(2.2rem,4.6vw,3.8rem);margin-bottom:1.4rem}
+.head p{color:var(--soft);max-width:38rem}
+
+/* Bidang */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.card{padding:2.4rem;background:var(--bg-2);border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;transition:background .3s}
+.card:nth-child(2n){border-right:0}
+.card:nth-last-child(-n+2){border-bottom:0}
+.card:hover{background:#344E41}
+.card .top{display:flex;justify-content:space-between;align-items:center}
+.card .num{font-family:var(--mono);font-size:.75rem;color:var(--accent)}
+.card .dot{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.card h3{font-size:1.7rem;font-weight:400;margin:1rem 0 .8rem}
+.card p{color:var(--muted);font-size:.95rem}
+.card ul{list-style:none;margin:1.4rem 0 1.8rem;display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.card li{font-size:.86rem;padding-left:1rem;position:relative}
+.card li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;background:var(--sage-dim);border-radius:1px}
+.card .links{margin-top:auto;display:flex;gap:1.4rem;flex-wrap:wrap;font-size:.88rem}
+.card .links a{border-bottom:1px solid var(--line);padding-bottom:.2rem;transition:.2s}
+.card .links a:hover{color:var(--accent);border-color:var(--accent)}
+
+/* Karya */
+.works{display:grid;grid-template-columns:repeat(12,1fr);gap:1.4rem}
+.work{grid-column:span 6}
+.work:nth-child(3n+1){grid-column:span 7}
+.work:nth-child(3n+2){grid-column:span 5}
+.work:nth-child(3n){grid-column:span 12}
+.thumb{aspect-ratio:16/10;border-radius:var(--radius);overflow:hidden;position:relative;border:1px solid var(--line);background:var(--bg-2)}
+.work:nth-child(3n) .thumb{aspect-ratio:21/8}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.work:hover .thumb img{transform:scale(1.04)}
+.ph{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mono);font-size:.75rem;color:var(--muted);letter-spacing:.1em;text-align:center;padding:1rem;
+  background:repeating-linear-gradient(135deg,transparent 0 22px,rgba(216,201,179,.04) 22px 23px),linear-gradient(140deg,#223d55,#172D40)}
+.thumb .pill{position:absolute;top:1rem;left:1rem;background:rgba(23,45,64,.85);border:1px solid var(--line);border-radius:99px;padding:.3rem .8rem;font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;color:var(--sage)}
+.meta{display:flex;justify-content:space-between;gap:1rem;margin-top:1rem;align-items:baseline}
+.meta h3{font-size:1.3rem;font-weight:400}
+.meta span{color:var(--muted);font-size:.85rem;white-space:nowrap}
+/* Galeri */
+.gal{margin-top:4rem}
+.gal-head{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:1.2rem}
+.gal-head h3{font-size:1.5rem;font-weight:400}.gal-head h3 em{color:var(--accent-t);font-style:italic}
+.gal-head small{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;color:var(--muted)}
+.gal-row{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:1rem;scrollbar-width:thin;scrollbar-color:var(--accent) transparent;cursor:grab}
+.gal-row.drag{cursor:grabbing;scroll-snap-type:none}
+.gal-row figure{flex:0 0 auto;height:min(58vh,460px);margin:0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);position:relative;scroll-snap-align:start;background:var(--bg-2)}
+.gal-row img{height:100%;width:auto;display:block;transition:transform .7s,filter .5s;filter:saturate(.9);-webkit-user-drag:none;user-select:none}
+.gal-row figure:hover img{transform:scale(1.04);filter:saturate(1.08)}
+.gal-row figcaption{position:absolute;left:.8rem;bottom:.8rem;background:rgba(23,45,64,.85);border:1px solid var(--line);border-radius:99px;padding:.3rem .8rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;color:var(--sage)}
+.lb{position:fixed;inset:0;z-index:200;background:rgba(10,18,26,.94);display:none;place-items:center;padding:4vh 4vw}
+.lb.on{display:grid}.lb img{max-width:100%;max-height:84vh;border-radius:8px}
+.lb p{margin-top:.8rem;text-align:center;font-family:var(--mono);font-size:.75rem;color:var(--sage);letter-spacing:.08em}
+.lb button{position:absolute;background:none;border:1px solid var(--line);color:var(--text);width:46px;height:46px;border-radius:50%;font-size:1.2rem}
+/* Arsip karya */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem}
+.filters button{background:none;border:1px solid var(--line);color:var(--soft);border-radius:99px;padding:.5rem 1.1rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;transition:background .3s,color .3s,border-color .3s}
+.filters button span{color:var(--muted);margin-left:.35rem}
+.filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}.filters button.on span{color:#fbe3d2}
+.arsip{columns:3 300px;column-gap:1.2rem}
+.arsip figure{break-inside:avoid;margin:0 0 1.2rem;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--bg-2);position:relative;transition:opacity .4s,transform .4s}
+.arsip figure.hide{display:none}
+.arsip-more{display:flex;justify-content:center;margin-top:1.6rem}.arsip-more[hidden]{display:none}
+.arsip img,.arsip video{width:100%;height:auto;display:block}
+.arsip figure img{transition:transform .7s}.arsip figure:hover img{transform:scale(1.03)}
+.arsip figure.logo{background:#F1EADF;padding:2.2rem;display:grid;place-items:center}
+.arsip figure.logo img{max-height:150px;width:auto;max-width:100%}
+.arsip figcaption{padding:.9rem 1rem 1rem;display:flex;justify-content:space-between;gap:.8rem;align-items:baseline;border-top:1px solid var(--line);background:var(--bg-2)}
+.arsip figure.logo figcaption{position:absolute;left:0;right:0;bottom:0}
+.arsip figure.logo{padding-bottom:4.6rem}
+.arsip figcaption b{font-weight:500;font-size:.95rem}
+.arsip figcaption small{font-family:var(--mono);font-size:.64rem;letter-spacing:.08em;color:var(--accent-t);white-space:nowrap;text-transform:uppercase}
+.arsip .vid{position:relative}
+.arsip .play{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.arsip .play i{width:64px;height:64px;border-radius:50%;background:rgba(182,106,56,.92);display:grid;place-items:center;font-style:normal;color:#fff;font-size:1.3rem;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.arsip .vid.playing .play{display:none}
+.arsip-note{margin-top:1rem;color:var(--muted);font-size:.85rem}
+.lb .x{top:20px;right:20px}.lb .pv{left:20px;top:50%}.lb .nx{right:20px;top:50%}
+.work p{color:var(--muted);font-size:.92rem;margin-top:.3rem;max-width:40rem}
+
+/* Proses */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;counter-reset:s}
+.step{padding:2rem;border:1px solid var(--line);border-radius:var(--radius)}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:var(--mono);color:var(--accent);font-size:.8rem}
+.step h3{font-size:1.45rem;font-weight:400;margin:1.4rem 0 .7rem}
+.step p{color:var(--muted);font-size:.93rem}
+.bar{height:2px;background:var(--line);margin-top:1.8rem;position:relative;overflow:hidden}
+.bar::after{content:"";position:absolute;inset:0;width:0;background:var(--sage);transition:width 1.2s ease}
+.step.in .bar::after{width:100%}
+
+/* Pengalaman */
+.timeline{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:200px 1fr 1.3fr;gap:2rem;padding:1.6rem 0;border-bottom:1px solid var(--line);transition:padding .3s}
+.row:hover{padding-left:.8rem}
+.yr{font-family:var(--mono);font-size:.82rem;color:var(--accent)}
+.row h3{font-size:1.2rem;font-weight:400}
+.row h3 small{display:block;color:var(--muted);font-size:.85rem;margin-top:.2rem}
+.row p{color:var(--muted);font-size:.93rem}
+
+/* Tentang */
+.about{display:grid;grid-template-columns:1fr 1.3fr;gap:4rem;align-items:center}
+.portrait{aspect-ratio:4/5;border-radius:var(--radius);border:1px solid var(--line);position:relative;overflow:hidden;background:var(--bg-2)}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;left:1rem;bottom:1rem;right:1rem;background:rgba(23,45,64,.85);backdrop-filter:blur(8px);padding:1rem 1.2rem;border-radius:10px;border:1px solid var(--line)}
+.badge strong{display:block;font-weight:500}
+.badge span{color:var(--muted);font-size:.85rem}
+.about h2{font-size:clamp(2.2rem,4.4vw,3.6rem);margin:1rem 0 1.6rem}
+.about p{color:var(--soft);margin-bottom:1rem;max-width:36rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.6rem}
+.chips span{border:1px solid var(--line);border-radius:99px;padding:.35rem .9rem;font-size:.82rem;color:var(--sage)}
+
+/* Di luar kerja */
+.life{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(190px,auto);gap:1.2rem}
+.fact{border:1px solid var(--line);border-radius:var(--radius);padding:1.8rem;background:var(--bg-2);display:flex;flex-direction:column;justify-content:space-between;gap:1.4rem;position:relative;overflow:hidden;transition:transform .4s,border-color .4s}
+.fact:hover{transform:translateY(-4px);border-color:rgba(182,106,56,.45)}
+.fact .k{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.fact .big{font-size:clamp(2.4rem,4.5vw,3.4rem);font-weight:300;letter-spacing:-.04em;line-height:1;color:var(--accent)}
+.fact p{color:var(--soft);font-size:.95rem}
+.fact.story{grid-column:span 2;grid-row:span 2;background:linear-gradient(160deg,#344E41,var(--bg-2) 60%)}
+.fact.story h3{font-size:clamp(1.8rem,3vw,2.6rem);margin:.6rem 0 1rem}
+.fact.story p+p{margin-top:.8rem}
+.fact.wide{grid-column:span 2}
+.fact .now{display:flex;align-items:center;gap:.6rem}
+.fact .now i{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(182,106,56,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(182,106,56,0)}100%{box-shadow:0 0 0 0 rgba(182,106,56,0)}}
+.fact .scale-bg{position:absolute;right:-30px;bottom:-30px;width:180px;height:180px;opacity:.12;
+  background:repeating-linear-gradient(60deg,var(--sage) 0 2px,transparent 2px 18px),repeating-linear-gradient(-60deg,var(--sage) 0 2px,transparent 2px 18px);border-radius:50%}
+.isi{color:var(--accent);border-bottom:1px dashed rgba(182,106,56,.5)}
+@media (max-width:960px){.life{grid-template-columns:1fr 1fr}.fact.story{grid-column:span 2;grid-row:auto}}
+@media (max-width:560px){.life{grid-template-columns:1fr}.fact.story,.fact.wide{grid-column:auto}}
+
+/* ===== EFEK PREMIUM ===== */
+/* grain halus */
+body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.07;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation:grain 1s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(1%,3%)}}
+/* cahaya yang mengikuti kursor */
+.glow{position:fixed;left:0;top:0;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(182,106,56,.10),rgba(216,201,179,.05) 40%,transparent 68%);transition:opacity .4s}
+/* progress bar */
+.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:120;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+/* kursor custom */
+.cur,.cur-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:200;border-radius:50%;display:none;will-change:transform}
+.cur{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--accent)}
+.cur-ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid rgba(182,106,56,.6);display:none;align-items:center;justify-content:center;
+  font:500 .62rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--bg);transition:width .35s,height .35s,margin .35s,background .35s,border-color .35s}
+.cur-ring.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(182,106,56,.12)}
+.cur-ring.label{width:86px;height:86px;margin:-43px 0 0 -43px;background:var(--accent);border-color:var(--accent)}
+@media (pointer:fine){body.has-cur .cur{display:block}body.has-cur .cur-ring{display:flex}body.has-cur,body.has-cur *{cursor:none!important}}
+/* teks muncul per kata */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.w>span{display:inline-block;transform:translateY(110%) rotate(4deg);transform-origin:0 100%;transition:transform 1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0)*55ms)}
+.in .w>span,.in.w>span{transform:none}
+/* spotlight di kartu */
+.card,.fact,.step,.case-side{--mx:50%;--my:50%}
+.card::after,.fact::after,.step::after,.case-side::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;border-radius:inherit;
+  background:radial-gradient(380px circle at var(--mx) var(--my),rgba(182,106,56,.12),transparent 60%)}
+.card:hover::after,.fact:hover::after,.step:hover::after,.case-side:hover::after{opacity:1}
+.card,.step,.case-side{position:relative}
+.case-side{position:sticky}
+@media (max-width:960px){.case-side{position:relative}}
+.fact,.thumb{transform-style:preserve-3d;will-change:transform}
+/* intro keluar seperti tirai */
+#intro{transition:transform 1.1s cubic-bezier(.77,0,.18,1),visibility 1.1s}
+#intro.hide{opacity:1;transform:translateY(-100%)}
+#intro{overflow-y:auto;justify-content:safe center;padding:2rem 0}
+/* nama raksasa di penutup */
+.outro{padding:6rem 0 2rem;border-top:1px solid var(--line);overflow:hidden;text-align:center}
+.outro p{color:var(--muted);margin-bottom:1rem}
+.giant{font-size:clamp(5rem,23vw,22rem);font-weight:500;letter-spacing:-.07em;line-height:.85;user-select:none;white-space:nowrap}
+.giant span{display:inline-block;color:transparent;-webkit-text-stroke:1.5px rgba(216,201,179,.35);transition:color .5s,-webkit-text-stroke-color .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.giant span:hover,.giant span.lit{color:var(--accent);-webkit-text-stroke-color:var(--accent);transform:translateY(-.06em)}
+.giant span.dot{color:var(--accent);-webkit-text-stroke:0}
+/* marquee digerakkan JS */
+.track{animation:none!important}
+
+/* ===== PALET PERSONAL ERICO =====
+   Midnight Blue #172D40 · Forest Green #344E41 · Burnt Orange #B66A38 · Charcoal #303030 · Warm Sand #D8C9B3 */
+#intro{background:var(--char)}
+.marquee{background:var(--forest);border-top:0}
+.track span{-webkit-text-stroke-color:rgba(216,201,179,.55)}
+.card:hover,.fact.story,.case-side{background:linear-gradient(160deg,var(--forest),var(--bg-2) 75%)}
+.label b,.card .num,.yr,.tl-item .when,.step::before,.isi,.card .wa,.mode button,.paths button b,.cv a.pick,.cv a:hover,.links a:hover,.btn-ghost:hover,.work:hover h3,.fact .big,.stat strong sup{color:var(--accent-t)}
+.snake-name{font-weight:500;color:var(--accent-t)}.isi{border-bottom-color:rgba(212,135,79,.6)}
+nav .btn,.btn-primary:hover,.cur-ring.label{color:#fff}
+.btn-primary{background:var(--sage);color:var(--bg)}
+.paths button:hover{background:var(--forest)}
+.giant span{-webkit-text-stroke-color:rgba(216,201,179,.3)}
+footer{background:var(--char)}
+/* Marquee */
+.marquee{overflow:hidden;padding:2.4rem 0;border-top:1px solid var(--line)}
+.track{display:flex;gap:3rem;white-space:nowrap;animation:slide 32s linear infinite;width:max-content}
+.track span{font-size:clamp(2.6rem,7vw,6rem);font-weight:300;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px var(--sage-dim)}
+.track span:nth-child(even){color:var(--accent);-webkit-text-stroke:0}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* Kontak */
+.contact{text-align:center}
+.contact h2{font-size:clamp(2.6rem,7vw,6rem);margin:1.4rem 0 2rem}
+.contact p{color:var(--soft);max-width:34rem;margin:0 auto 2.6rem}
+.cv{display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap;margin-top:3rem}
+.cv a{border:1px solid var(--line);padding:.8rem 1.2rem;border-radius:8px;font-family:var(--mono);font-size:.76rem;letter-spacing:.06em;transition:.2s}
+.cv a:hover{border-color:var(--accent);color:var(--accent)}
+footer{border-top:1px solid var(--line);padding:1.6rem 0}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}footer a{transition:color .2s}footer a:hover{color:var(--accent-t)}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:960px){
+  nav ul,nav .btn{display:none}
+  .burger{display:block}
+  nav.open ul{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:var(--bg);padding:1.5rem 4vw;border-bottom:1px solid var(--line);gap:1.2rem}
+  .hero-grid,.about,.head{grid-template-columns:1fr}
+  .hero-grid{gap:3rem}
+  .hero-top{flex-direction:column}
+  .stats .wrap{grid-template-columns:repeat(2,1fr)}
+  .grid-2,.steps{grid-template-columns:1fr}
+  .card{border-right:0!important;border-bottom:1px solid var(--line)!important}
+  .card:last-child{border-bottom:0!important}
+  .work,.work:nth-child(n){grid-column:span 12}
+  .work:nth-child(3n) .thumb{aspect-ratio:16/10}
+  .row{grid-template-columns:1fr;gap:.4rem}
+  section{padding:5rem 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div><div class="glow" id="glow"></div><div class="cur" id="cur"></div><div class="cur-ring" id="curRing"></div>
+
+<div id="intro" role="dialog" aria-label="Pembuka">
+  <p class="label">Portofolio · <b>Erico Bangkit Nadeak</b></p>
+  <h1 id="greet">Halo.</h1>
+  <div class="mono" id="clock">--:--</div>
+  <p class="ask">Anda datang sebagai…?</p>
+  <div class="paths" id="paths">
+    <button data-j="0"><b>01</b>Brand / bisnis<small>butuh konten &amp; kampanye</small></button>
+    <button data-j="1"><b>02</b>Promotor / EO<small>butuh tim produksi event</small></button>
+    <button data-j="2"><b>03</b>Agensi / PH<small>butuh videografer &amp; editor</small></button>
+    <button data-j="3"><b>04</b>Kebun binatang<small>butuh keeper satwa</small></button>
+  </div>
+  <button class="enter" data-j="-1">Lihat semua <span aria-hidden="true">→</span></button>
+</div>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo"><span class="mark">EN</span>Erico Bangkit Nadeak</a>
+    <ul>
+      <li><a href="#bidang">Bidang</a></li>
+      <li><a href="#karya">Karya</a></li>
+      <li><a href="#arsip">Arsip</a></li>
+      <li><a href="#pengalaman">Pengalaman</a></li>
+      <li><a href="#tentang">Tentang</a></li>
+    </ul>
+    <a href="https://wa.me/6281314332958" class="btn" data-wa target="_blank" rel="noopener">WhatsApp ↗</a>
+    <button class="burger" id="burger" aria-label="Buka menu">☰</button>
+  </div>
+</nav>
+
+<main id="top">
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top label"><span class="status"><i></i><span id="statusTxt"></span></span><span class="mode" id="mode">Mode: <span id="modeTxt"></span> <button id="modeReset">ganti</button></span><span>Bogor, Indonesia / <b>2026</b></span></div>
+    <div class="hero-grid">
+      <div class="rv">
+        <p class="label">Halo, saya Erico</p>
+        <h1 class="two-tone" id="heroH">Konten yang hidup.<br><em>Panggung yang menyala.</em></h1>
+        <p id="heroP">Saya mengerjakan konten brand, memproduksi video, dan ikut menghidupkan panggung konser. Di luar kerja kreatif, saya merawat reptil sejak 2012.</p>
+        <div class="actions">
+          <a href="#bidang" class="btn btn-primary">Lihat bidang saya <span>↓</span></a>
+          <a href="https://wa.me/6281314332958" class="btn btn-ghost" data-wa target="_blank" rel="noopener">Ajak kolaborasi →</a>
+          <a href="assets/CV_Erico.pdf" class="btn btn-ghost" download="CV_Erico_Bangkit_Nadeak.pdf">Unduh CV ↓</a>
+        </div>
+      </div>
+      <div class="rv">
+        <div class="orbit">
+          <span class="tag" style="top:0;left:0">EN / 2012—2026</span>
+          <span class="tag" style="top:0;right:0">04 BIDANG</span>
+          <canvas id="orb3d" data-cursor="Geser" aria-label="Ular 3D yang melingkar; badannya terbagi empat bidang. Klik untuk memilih."></canvas>
+          <div class="core"><strong id="coreNum">01</strong><small id="coreTxt"></small></div>
+          <span class="hint">KLIK BADANNYA · GESER UNTUK MEMUTAR</span>
+        </div>
+        <p class="orbit-cap" id="orbitCap"></p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="stats">
+  <div class="wrap">
+    <div class="stat rv"><strong data-count="7" data-plus>0</strong><span>Tahun di kerja kreatif</span></div>
+    <div class="stat rv"><strong data-count="1100" data-plus>0</strong><span>Penonton hadir, The Origin of Rimba</span></div>
+    <div class="stat rv"><strong data-count="2">0</strong><span>Konser ditangani</span></div>
+    <div class="stat rv"><strong data-count="14" data-plus>0</strong><span>Tahun merawat reptil</span></div>
+  </div>
+</section>
+
+<section id="bidang">
+  <div class="wrap">
+    <div class="head">
+      <p class="label">01 / Bidang</p>
+      <div class="rv">
+        <h2 class="two-tone">Empat bidang.<br><em>Satu cara kerja.</em></h2>
+        <p>Tiap bidang punya halaman detail dan CV sendiri. Pilih yang paling sesuai dengan kebutuhan Anda.</p>
+      </div>
+    </div>
+    <div class="grid-2 rv" id="bidangGrid">
+      <div class="card" data-i="0" style="--c:#c9dc9a">
+        <div class="top"><span class="num">01</span><span class="dot"></span></div>
+        <h3>Marcomm &amp; konten</h3>
+        <p>Menerjemahkan kebutuhan brand jadi brief kreatif, lalu mengoordinasikan tim sampai materi siap tayang.</p>
+        <ul><li>Konsep kampanye</li><li>Brief konten</li><li>Desain grafis</li><li>Proposal sponsor</li></ul>
+        <div class="links"><a href="../marcomm.html">Lihat detail →</a><a class="wa" data-wa="0" href="https://wa.me/6281314332958" target="_blank" rel="noopener">Chat soal ini ↗</a></div>
+      </div>
+      <div class="card" data-i="1" style="--c:#ff9b72">
+        <div class="top"><span class="num">02</span><span class="dot"></span></div>
+        <h3>Produksi event</h3>
+        <p>Penyelenggara dan show director konser, terlibat dari persiapan sampai panggung menyala.</p>
+        <ul><li>Show director</li><li>Koordinasi tim</li><li>Persiapan produksi</li><li>Dokumentasi acara</li></ul>
+        <div class="links"><a href="../event.html">Lihat detail →</a><a class="wa" data-wa="1" href="https://wa.me/6281314332958" target="_blank" rel="noopener">Chat soal ini ↗</a></div>
+      </div>
+      <div class="card" data-i="2" style="--c:#adbded">
+        <div class="top"><span class="num">03</span><span class="dot"></span></div>
+        <h3>Videografi</h3>
+        <p>Video untuk media sosial, iklan digital, profil perusahaan, dan dokumentasi acara.</p>
+        <ul><li>Konsep visual</li><li>Pengambilan gambar</li><li>Editing</li><li>Video profil</li></ul>
+        <div class="links"><a href="../video.html">Lihat detail →</a><a class="wa" data-wa="2" href="https://wa.me/6281314332958" target="_blank" rel="noopener">Chat soal ini ↗</a></div>
+      </div>
+      <div class="card" data-i="3" style="--c:#a6d3c4">
+        <div class="top"><span class="num">04</span><span class="dot"></span></div>
+        <h3>Keeper reptil</h3>
+        <p>Merawat reptil sejak 2012 dengan fokus ular, dan pernah menjadi Head Keeper relawan.</p>
+        <ul><li>Perawatan ular</li><li>Ular Indonesia</li><li>Head Keeper</li><li>Herpetarium</li></ul>
+        <div class="links"><a href="../reptil.html">Lihat detail →</a><a class="wa" data-wa="3" href="https://wa.me/6281314332958" target="_blank" rel="noopener">Chat soal ini ↗</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="karya">
+  <div class="wrap">
+    <div class="head">
+      <p class="label">02 / Proyek pilihan</p>
+      <div class="rv">
+        <h2 class="two-tone">Dari persiapan<br><em>sampai hari-H.</em></h2>
+        <p>Proyek konser yang pernah saya tangani, dari persiapan sampai lampu panggung menyala.</p>
+      </div>
+    </div>
+    <div class="works">
+      <!-- Ganti placeholder: <div class="thumb"><img src="assets/symforest.jpg" alt="Konser Symforest x Kkuwa"></div> -->
+      <article class="work rv" data-cursor="Lihat"><div class="thumb"><img src="assets/rimba/drone-malam-2.jpg" alt="The Origin of Rimba dari udara, malam hari" loading="lazy"><span class="pill">EVENT · SHOW DIRECTOR</span></div>
+        <div class="meta"><h3>The Origin of Rimba · Symforest x Kkuwa</h3><span>Konseptor, produksi &amp; show director · 6 Nov 2026</span></div>
+        <p>Konser eńau &amp; Parade Hujan di Kkuwa, Puncak. Saya pegang dari konsep, RAB, dealing artis, dan pitching vendor, jadi show director di hari-H, sampai closing finance. Hasilnya 1.100+ penonton hadir dan 950 tiket terjual.</p></article>
+      <article class="work rv" data-cursor="Lihat"><div class="thumb"><img src="assets/soundventure/01-panggung.jpg" alt="Panggung Soundventure bersama Rizky Febian" loading="lazy"><span class="pill">EVENT · SEMI SHOW DIRECTOR</span></div>
+        <div class="meta"><h3>Soundventure bersama Rizky Febian</h3><span>Semi show director · KV &amp; narasi · Sep 2025</span></div>
+        <p>Semi show director yang turun penuh di lapangan. Di tahap persiapan saya membangun key visual (KV) dan narasi acara, lalu di hari-H memegang koordinasi semua area. 650 tiket terjual.</p></article>
+    </div>
+    <div class="gal rv">
+      <div class="gal-head"><h3>Hari-H: <em>The Origin of Rimba</em></h3><small>GESER &rarr; · KLIK UNTUK PERBESAR</small></div>
+      <div class="gal-row" data-cursor="Geser">
+        <figure><img src="assets/rimba/drone-malam.jpg" alt="The Origin of Rimba: Dari udara, malam hari" loading="lazy"><figcaption>DARI UDARA, MALAM HARI</figcaption></figure>
+        <figure><img src="assets/rimba/penonton-padat.jpg" alt="The Origin of Rimba: Penonton" loading="lazy"><figcaption>PENONTON</figcaption></figure>
+        <figure><img src="assets/rimba/enau-live.jpg" alt="The Origin of Rimba: eńau live" loading="lazy"><figcaption>EŃAU LIVE</figcaption></figure>
+        <figure><img src="assets/rimba/parade-hujan-live.jpg" alt="The Origin of Rimba: Parade Hujan live" loading="lazy"><figcaption>PARADE HUJAN LIVE</figcaption></figure>
+        <figure><img src="assets/rimba/panggung-malam.jpg" alt="The Origin of Rimba: Panggung malam" loading="lazy"><figcaption>PANGGUNG MALAM</figcaption></figure>
+        <figure><img src="assets/karya/rimba-penonton.jpg" alt="The Origin of Rimba: Dari atas panggung" loading="lazy"><figcaption>DARI ATAS PANGGUNG</figcaption></figure>
+        <figure><img src="assets/rimba/drone-penonton.jpg" alt="The Origin of Rimba: Area penonton" loading="lazy"><figcaption>AREA PENONTON</figcaption></figure>
+        <figure><img src="assets/rimba/penonton-malam.jpg" alt="The Origin of Rimba: Penonton" loading="lazy"><figcaption>PENONTON</figcaption></figure>
+        <figure><img src="assets/rimba/booth-sponsor.jpg" alt="The Origin of Rimba: Booth sponsor" loading="lazy"><figcaption>BOOTH SPONSOR</figcaption></figure>
+        <figure><img src="assets/rimba/karpet-merah.jpg" alt="The Origin of Rimba: Karpet merah" loading="lazy"><figcaption>KARPET MERAH</figcaption></figure>
+        <figure><img src="assets/rimba/panggung-siang.jpg" alt="The Origin of Rimba: Sound check" loading="lazy"><figcaption>SOUND CHECK</figcaption></figure>
+        <figure><img src="assets/rimba/panggung-dekat.jpg" alt="The Origin of Rimba: Panggung" loading="lazy"><figcaption>PANGGUNG</figcaption></figure>
+        <figure><img src="assets/rimba/penonton-siang.jpg" alt="The Origin of Rimba: Sore hari" loading="lazy"><figcaption>SORE HARI</figcaption></figure>
+        <figure><img src="assets/rimba/tenant.jpg" alt="The Origin of Rimba: Area tenant" loading="lazy"><figcaption>AREA TENANT</figcaption></figure>
+        <figure><img src="assets/rimba/lanskap.jpg" alt="The Origin of Rimba: Lanskap Puncak" loading="lazy"><figcaption>LANSKAP PUNCAK</figcaption></figure>
+        <figure><img src="assets/rimba/drone-malam-2.jpg" alt="The Origin of Rimba: Penutup" loading="lazy"><figcaption>PENUTUP</figcaption></figure>
+      </div>
+    </div>
+    <div class="gal rv">
+      <div class="gal-head"><h3>Materi kampanye: <em>The Origin of Rimba</em></h3><small>GESER &rarr; · PROMO, TIKET &amp; PRODUKSI</small></div>
+      <div class="gal-row" data-cursor="Geser">
+        <figure><img src="assets/karya/rimba-poster.jpg" alt="The Origin of Rimba: Poster utama" loading="lazy"><figcaption>POSTER UTAMA</figcaption></figure>
+        <figure><img src="assets/karya/rimba-kv.jpg" alt="The Origin of Rimba: Last call" loading="lazy"><figcaption>LAST CALL</figcaption></figure>
+        <figure><img src="assets/karya/rimba-tiket.jpg" alt="The Origin of Rimba: Presale 2" loading="lazy"><figcaption>PRESALE 2</figcaption></figure>
+        <figure><img src="assets/rimba/d-feed.jpg" alt="The Origin of Rimba: Feed lineup" loading="lazy"><figcaption>FEED LINEUP</figcaption></figure>
+        <figure><img src="assets/rimba/d-qr.jpg" alt="The Origin of Rimba: Poster QR tiket" loading="lazy"><figcaption>POSTER QR TIKET</figcaption></figure>
+        <figure><img src="assets/rimba/d-beli-tiket.jpg" alt="The Origin of Rimba: Cara beli tiket online" loading="lazy"><figcaption>CARA BELI TIKET ONLINE</figcaption></figure>
+        <figure><img src="assets/rimba/d-cara-jual.jpg" alt="The Origin of Rimba: Panduan jual di outlet" loading="lazy"><figcaption>PANDUAN JUAL DI OUTLET</figcaption></figure>
+        <figure><img src="assets/rimba/d-eticket.jpg" alt="The Origin of Rimba: E-tiket" loading="lazy"><figcaption>E-TIKET</figcaption></figure>
+        <figure><img src="assets/karya/rimba-rundown.jpg" alt="The Origin of Rimba: Rundown" loading="lazy"><figcaption>RUNDOWN</figcaption></figure>
+        <figure><img src="assets/rimba/d-venue-map.jpg" alt="The Origin of Rimba: Venue map" loading="lazy"><figcaption>VENUE MAP</figcaption></figure>
+        <figure><img src="assets/rimba/d-xbanner.jpg" alt="The Origin of Rimba: X-banner 60x160" loading="lazy"><figcaption>X-BANNER 60X160</figcaption></figure>
+        <figure><img src="assets/rimba/d-gelang.jpg" alt="The Origin of Rimba: Gelang VIP & festival" loading="lazy"><figcaption>GELANG VIP & FESTIVAL</figcaption></figure>
+        <figure><img src="assets/rimba/d-kaos-crew.jpg" alt="The Origin of Rimba: Artwork kaos crew" loading="lazy"><figcaption>ARTWORK KAOS CREW</figcaption></figure>
+      </div>
+    </div>
+    <div class="gal rv">
+      <div class="gal-head"><h3>Dari lapangan: <em>Soundventure</em></h3><small>GESER &rarr; · KLIK UNTUK PERBESAR</small></div>
+      <div class="gal-row" id="galRow" data-cursor="Geser">
+        <figure><img src="assets/soundventure/02-penonton.jpg" alt="Soundventure: Penonton" loading="lazy"><figcaption>PENONTON</figcaption></figure>
+        <figure><img src="assets/soundventure/04-rizky-ungu.jpg" alt="Soundventure: Rizky Febian" loading="lazy"><figcaption>RIZKY FEBIAN</figcaption></figure>
+        <figure><img src="assets/soundventure/03-backstage.jpg" alt="Soundventure: Sisi panggung" loading="lazy"><figcaption>SISI PANGGUNG</figcaption></figure>
+        <figure><img src="assets/soundventure/05-rizky-merah.jpg" alt="Soundventure: On stage" loading="lazy"><figcaption>ON STAGE</figcaption></figure>
+        <figure><img src="assets/soundventure/06-rizky-tunjuk.jpg" alt="Soundventure: Rizky Febian" loading="lazy"><figcaption>RIZKY FEBIAN</figcaption></figure>
+        <figure><img src="assets/soundventure/07-musisi.jpg" alt="Soundventure: Band" loading="lazy"><figcaption>BAND</figcaption></figure>
+        <figure><img src="assets/soundventure/08-rizky-salam.jpg" alt="Soundventure: Penutup" loading="lazy"><figcaption>PENUTUP</figcaption></figure>
+        <figure><img src="assets/soundventure/09-rizky-ungu-lebar.jpg" alt="Soundventure: Rizky Febian" loading="lazy"><figcaption>RIZKY FEBIAN</figcaption></figure>
+        <figure><img src="assets/soundventure/10-foto-bersama.jpg" alt="Soundventure: Foto bersama" loading="lazy"><figcaption>FOTO BERSAMA</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STUDI KASUS: The Origin of Rimba (Symforest x Kkuwa) ===== -->
+<section id="arsip">
+  <div class="wrap">
+    <div class="head">
+      <p class="label">03 / Arsip karya</p>
+      <div class="rv">
+        <h2 class="two-tone">Yang pernah<br><em>saya kerjakan.</em></h2>
+        <p>Desain, foto produk, video, dan logo untuk outlet dan event yang saya pegang. Pilih kategori, video bisa langsung diputar.</p>
+      </div>
+    </div>
+    <div class="filters" id="filters" role="tablist">
+      <button class="on" data-f="all">SEMUA</button><button data-f="event">EVENT</button><button data-f="desain">DESAIN</button><button data-f="produk">FOTO PRODUK</button><button data-f="video">VIDEO</button><button data-f="logo">LOGO</button>
+    </div>
+    <div class="arsip" id="arsipGrid">
+      <figure data-k="video" class="vid" data-cursor="Putar"><video src="assets/karya/video/rimba-drone.mp4" poster="assets/karya/video/rimba-drone.jpg" preload="none" playsinline controls muted></video><span class="play"><i>&#9654;</i></span><figcaption><b>The Origin of Rimba · Drone</b><small>Video · Edit</small></figcaption></figure>
+      <figure data-k="event"><img src="assets/rimba/penonton-padat.jpg" alt="Penonton The Origin of Rimba" loading="lazy"><figcaption><b>The Origin of Rimba · Penonton</b><small>Event · Hari-H</small></figcaption></figure>
+      <figure data-k="event"><img src="assets/rimba/parade-hujan-live.jpg" alt="Parade Hujan tampil di The Origin of Rimba" loading="lazy"><figcaption><b>Parade Hujan · Live</b><small>Event · Hari-H</small></figcaption></figure>
+      <figure data-k="desain"><img src="assets/rimba/d-cara-jual.jpg" alt="Panduan jual tiket The Origin of Rimba di outlet" loading="lazy"><figcaption><b>Panduan jual tiket · Rimba</b><small>Desain</small></figcaption></figure>
+      <figure data-k="event"><img src="assets/rimba/enau-live.jpg" alt="eńau tampil di The Origin of Rimba" loading="lazy"><figcaption><b>eńau · Live</b><small>Event · Hari-H</small></figcaption></figure>
+      <figure data-k="desain"><img src="assets/rimba/d-venue-map.jpg" alt="Venue map The Origin of Rimba" loading="lazy"><figcaption><b>Venue map · Rimba</b><small>Desain</small></figcaption></figure>
+      <figure data-k="event"><img src="assets/rimba/booth-sponsor.jpg" alt="Booth sponsor di The Origin of Rimba" loading="lazy"><figcaption><b>Booth sponsor · Rimba</b><small>Event · Sponsor</small></figcaption></figure>
+      <figure data-k="video" class="vid" data-cursor="Putar"><video src="assets/karya/video/event-highlight.mp4" poster="assets/karya/video/event-highlight.jpg" preload="none" playsinline controls></video><span class="play"><i>&#9654;</i></span><figcaption><b>Event highlight Kkuwa</b><small>Video · Edit</small></figcaption></figure>
+      <figure data-k="event"><img src="assets/karya/kadeudeuh-3.jpg" alt="Penari api di pentas seni Kembali ke Alam Bubulak" loading="lazy"><figcaption><b>Pentas Seni · Kadeudeuh Project</b><small>Event · Foto</small></figcaption></figure>
+      <figure data-k="desain"><img src="assets/karya/sv-story.jpg" alt="Desain story Instagram Soundventure" loading="lazy"><figcaption><b>Soundventure · Story</b><small>Desain</small></figcaption></figure>
+      <figure data-k="produk"><img src="assets/karya/kkuwa-food-1.jpg" alt="Foto produk menu Kkuwa" loading="lazy"><figcaption><b>Menu Kkuwa</b><small>Foto produk</small></figcaption></figure>
+      <figure data-k="desain"><img src="assets/karya/kadeudeuh-poster.jpg" alt="Poster pentas seni Kadeudeuh Project" loading="lazy"><figcaption><b>Pentas Seni · Poster</b><small>Desain</small></figcaption></figure>
+      <figure data-k="video" class="vid" data-cursor="Putar"><video src="assets/karya/video/pagelaran-seni.mp4" poster="assets/karya/video/pagelaran-seni.jpg" preload="none" playsinline controls></video><span class="play"><i>&#9654;</i></span><figcaption><b>Pagelaran seni Bubulak</b><small>Video · Edit</small></figcaption></figure>
+      <figure data-k="produk"><img src="assets/karya/ctm-food-1.jpg" alt="Foto produk nasi bakar KKA Citamiang" loading="lazy"><figcaption><b>Nasi bakar · KKA Citamiang</b><small>Foto produk</small></figcaption></figure>
+      <figure data-k="desain"><img src="assets/karya/triwasta.jpg" alt="Poster live music Triwasta di Kkuwa" loading="lazy"><figcaption><b>Live music · Triwasta</b><small>Desain</small></figcaption></figure>
+      <figure class="logo" data-k="logo"><img src="assets/karya/logo-kkuwa.png" alt="Logo Kkuwa Koffie & Space" loading="lazy"><figcaption><b>Kkuwa Koffie & Space</b><small>Logo</small></figcaption></figure>
+      <figure data-k="event"><img src="assets/karya/kadeudeuh-1.jpg" alt="Penari di pentas seni Kadeudeuh Project" loading="lazy"><figcaption><b>Pentas Seni · Kadeudeuh</b><small>Event · Foto</small></figcaption></figure>
+      <figure data-k="video" class="vid" data-cursor="Putar"><video src="assets/karya/video/soundventure.mp4" poster="assets/karya/video/soundventure.jpg" preload="none" playsinline controls></video><span class="play"><i>&#9654;</i></span><figcaption><b>Soundventure · Promo</b><small>Video · Edit</small></figcaption></figure>
+      <figure data-k="desain"><img src="assets/karya/sv-presale.jpg" alt="Desain presale tiket Soundventure" loading="lazy"><figcaption><b>Soundventure · Presale</b><small>Desain</small></figcaption></figure>
+      <figure data-k="produk"><img src="assets/karya/kkuwa-food-2.jpg" alt="Foto produk smoothie bowl Kkuwa" loading="lazy"><figcaption><b>Smoothie bowl · Kkuwa</b><small>Foto produk</small></figcaption></figure>
+      <figure data-k="desain"><img src="assets/karya/tutur-nada.jpg" alt="Poster live music Tutur Nada" loading="lazy"><figcaption><b>Live music · Tutur Nada</b><small>Desain</small></figcaption></figure>
+      <figure data-k="video" class="vid" data-cursor="Putar"><video src="assets/karya/video/enau-symforest.mp4" poster="assets/karya/video/enau-symforest.jpg" preload="none" playsinline controls></video><span class="play"><i>&#9654;</i></span><figcaption><b>eńau · Symforest x Kkuwa</b><small>Video · Edit</small></figcaption></figure>
+      <figure data-k="produk"><img src="assets/karya/ctm-halloween-1.jpg" alt="Sop buntut menu Halloween KKA Citamiang" loading="lazy"><figcaption><b>Menu Halloween · KKA CTM</b><small>Foto produk</small></figcaption></figure>
+      <figure class="logo" data-k="logo"><img src="assets/karya/logo-soundventure.png" alt="Logo Soundventure" loading="lazy"><figcaption><b>Soundventure</b><small>Logo</small></figcaption></figure>
+      <figure data-k="desain"><img src="assets/karya/nasgor-menu-2.jpg" alt="Desain menu Nasi Goreng Mas Untung" loading="lazy"><figcaption><b>Menu · Nasi Goreng Mas Untung</b><small>Desain</small></figcaption></figure>
+      <figure data-k="event"><img src="assets/karya/kadeudeuh-2.jpg" alt="Penari di pentas seni Kadeudeuh Project" loading="lazy"><figcaption><b>Pentas Seni · Kadeudeuh</b><small>Event · Foto</small></figcaption></figure>
+      <figure data-k="video" class="vid" data-cursor="Putar"><video src="assets/karya/video/wonderful-citamiang.mp4" poster="assets/karya/video/wonderful-citamiang.jpg" preload="none" playsinline controls></video><span class="play"><i>&#9654;</i></span><figcaption><b>Wonderful Citamiang</b><small>Video · Profil outlet</small></figcaption></figure>
+      <figure data-k="produk"><img src="assets/karya/kkuwa-food-4.jpg" alt="Foto produk menu Kkuwa" loading="lazy"><figcaption><b>Menu Kkuwa</b><small>Foto produk</small></figcaption></figure>
+      <figure class="logo" data-k="logo"><img src="assets/karya/logo-symforest.png" alt="Logo Symforest" loading="lazy"><figcaption><b>Symforest</b><small>Logo</small></figcaption></figure>
+      <figure data-k="desain"><img src="assets/karya/nasgor-menu.jpg" alt="Papan menu Nasi Goreng Mas Untung" loading="lazy"><figcaption><b>Papan menu · Nasi Goreng</b><small>Desain</small></figcaption></figure>
+      <figure data-k="produk"><img src="assets/karya/ctm-halloween-2.jpg" alt="Zombie waffle menu Halloween KKA Citamiang" loading="lazy"><figcaption><b>Zombie waffle · KKA CTM</b><small>Foto produk</small></figcaption></figure>
+      <figure data-k="video" class="vid" data-cursor="Putar"><video src="assets/karya/video/kkuwa-area.mp4" poster="assets/karya/video/kkuwa-area.jpg" preload="none" playsinline controls></video><span class="play"><i>&#9654;</i></span><figcaption><b>Area Kkuwa</b><small>Video · Profil outlet</small></figcaption></figure>
+      <figure class="logo" data-k="logo"><img src="assets/karya/logo-winforest.png" alt="Logo Winforest" loading="lazy"><figcaption><b>Winforest</b><small>Logo</small></figcaption></figure>
+      <figure data-k="video" class="vid" data-cursor="Putar"><video src="assets/karya/video/synchronize-bumper.mp4" poster="assets/karya/video/synchronize-bumper.jpg" preload="none" playsinline controls></video><span class="play"><i>&#9654;</i></span><figcaption><b>Synchronize Fest · Bumper</b><small>Video · Bumper</small></figcaption></figure>
+      <figure data-k="desain"><img src="assets/karya/x/kka-diskon17.jpg" alt="Promo 17 Agustus · KKA" loading="lazy"><figcaption><b>Promo 17 Agustus · KKA</b><small>Desain</small></figcaption></figure>
+      <figure data-k="event"><img src="assets/karya/x/kkuwa-dekor.jpg" alt="Dekor acara · Kkuwa" loading="lazy"><figcaption><b>Dekor acara · Kkuwa</b><small>Event · Dekor</small></figcaption></figure>
+      <figure data-k="produk"><img src="assets/karya/x/breew-onion.jpg" alt="Onion ring · Breew & Bowl" loading="lazy"><figcaption><b>Onion ring · Breew & Bowl</b><small>Foto produk</small></figcaption></figure>
+      <figure data-k="video" class="vid" data-cursor="Putar"><video src="assets/karya/video/kalawastu.mp4" poster="assets/karya/video/kalawastu.jpg" preload="none" playsinline controls></video><span class="play"><i>&#9654;</i></span><figcaption><b>Kalawastu · Profil resto</b><small>Video · Profil outlet</small></figcaption></figure>
+      <figure data-k="desain"><img src="assets/karya/x/kka-gratis17.jpg" alt="Minuman gratis 17 Agustus" loading="lazy"><figcaption><b>Minuman gratis 17 Agustus</b><small>Desain</small></figcaption></figure>
+      <figure data-k="produk"><img src="assets/karya/x/kalawastu-1.jpg" alt="Kalawastu · Fine dining" loading="lazy"><figcaption><b>Kalawastu · Fine dining</b><small>Foto produk</small></figcaption></figure>
+      <figure class="logo" data-k="logo"><img src="assets/karya/x/logo-digdaya.png" alt="Logo Digdaya EO" loading="lazy"><figcaption><b>Digdaya EO</b><small>Logo</small></figcaption></figure>
+      <figure data-k="desain"><img src="assets/karya/x/breew-menu.jpg" alt="Menu cetak · Breew & Bowl" loading="lazy"><figcaption><b>Menu cetak · Breew & Bowl</b><small>Desain · Menu</small></figcaption></figure>
+      <figure data-k="event"><img src="assets/karya/x/anrha-tim.jpg" alt="Tim Anrha Group" loading="lazy"><figcaption><b>Tim Anrha Group</b><small>Foto · Tim</small></figcaption></figure>
+      <figure data-k="produk"><img src="assets/karya/x/kalawastu-2.jpg" alt="Kalawastu · Plating" loading="lazy"><figcaption><b>Kalawastu · Plating</b><small>Foto produk</small></figcaption></figure>
+      <figure data-k="video" class="vid" data-cursor="Putar"><video src="assets/karya/video/penanaman-anrha.mp4" poster="assets/karya/video/penanaman-anrha.jpg" preload="none" playsinline controls></video><span class="play"><i>&#9654;</i></span><figcaption><b>Penanaman pohon · Anrha</b><small>Video · CSR</small></figcaption></figure>
+      <figure data-k="desain"><img src="assets/karya/x/bintaro-open.jpg" alt="We are open · KKA Bintaro" loading="lazy"><figcaption><b>We are open · KKA Bintaro</b><small>Desain</small></figcaption></figure>
+      <figure data-k="produk"><img src="assets/karya/x/bubulak-drink.jpg" alt="Minuman · KKA Bubulak" loading="lazy"><figcaption><b>Minuman · KKA Bubulak</b><small>Foto produk</small></figcaption></figure>
+      <figure class="logo" data-k="logo"><img src="assets/karya/x/logo-abs.png" alt="Logo Anrha Business Support" loading="lazy"><figcaption><b>Anrha Business Support</b><small>Logo</small></figcaption></figure>
+      <figure data-k="desain"><img src="assets/karya/x/summer-billboard.jpg" alt="Billboard · KKA Summer" loading="lazy"><figcaption><b>Billboard · KKA Summer</b><small>Desain · Billboard</small></figcaption></figure>
+      <figure data-k="event"><img src="assets/karya/x/rf-kkuwa-1.jpg" alt="Rizky Febian · Kkuwa" loading="lazy"><figcaption><b>Rizky Febian · Kkuwa</b><small>Event · Foto</small></figcaption></figure>
+      <figure data-k="produk"><img src="assets/karya/x/bubulak-drink-2.jpg" alt="Minuman · KKA Bubulak" loading="lazy"><figcaption><b>Minuman · KKA Bubulak</b><small>Foto produk</small></figcaption></figure>
+      <figure data-k="video" class="vid" data-cursor="Putar"><video src="assets/karya/video/kka-rimba.mp4" poster="assets/karya/video/kka-rimba.jpg" preload="none" playsinline controls></video><span class="play"><i>&#9654;</i></span><figcaption><b>KKA Rimba · Profil</b><small>Video · Profil outlet</small></figcaption></figure>
+      <figure data-k="desain"><img src="assets/karya/x/summer-billboard-2.jpg" alt="Billboard arah · KKA Summer" loading="lazy"><figcaption><b>Billboard arah · KKA Summer</b><small>Desain · Billboard</small></figcaption></figure>
+      <figure data-k="produk"><img src="assets/karya/x/ctm-spot.jpg" alt="Suasana malam · KKA CTM" loading="lazy"><figcaption><b>Suasana malam · KKA CTM</b><small>Foto · Spot</small></figcaption></figure>
+      <figure class="logo" data-k="logo"><img src="assets/karya/x/logo-breew.png" alt="Logo Breew & Bowl" loading="lazy"><figcaption><b>Breew & Bowl</b><small>Logo</small></figcaption></figure>
+      <figure data-k="desain"><img src="assets/karya/x/kkuwa-minizoo.jpg" alt="Papan Mini Zoo · Kkuwa" loading="lazy"><figcaption><b>Papan Mini Zoo · Kkuwa</b><small>Desain · Signage</small></figcaption></figure>
+      <figure data-k="event"><img src="assets/karya/x/rf-kkuwa-2.jpg" alt="Penonton Rizky Febian" loading="lazy"><figcaption><b>Penonton Rizky Febian</b><small>Event · Foto</small></figcaption></figure>
+      <figure data-k="produk"><img src="assets/karya/x/kkuwa-area-1.jpg" alt="Area Kkuwa malam" loading="lazy"><figcaption><b>Area Kkuwa malam</b><small>Foto · Area</small></figcaption></figure>
+      <figure data-k="video" class="vid" data-cursor="Putar"><video src="assets/karya/video/olmo.mp4" poster="assets/karya/video/olmo.jpg" preload="none" playsinline controls></video><span class="play"><i>&#9654;</i></span><figcaption><b>Olmo Bed & Breakfast</b><small>Video · Profil</small></figcaption></figure>
+      <figure data-k="desain"><img src="assets/karya/x/kkuwa-champions.jpg" alt="Champions Night · Kkuwa" loading="lazy"><figcaption><b>Champions Night · Kkuwa</b><small>Desain · Event</small></figcaption></figure>
+      <figure data-k="produk"><img src="assets/karya/x/kkuwa-area-2.jpg" alt="Panggung Kkuwa" loading="lazy"><figcaption><b>Panggung Kkuwa</b><small>Foto · Area</small></figcaption></figure>
+      <figure class="logo" data-k="logo"><img src="assets/karya/x/logo-findadv.png" alt="Logo Find Adventure" loading="lazy"><figcaption><b>Find Adventure</b><small>Logo</small></figcaption></figure>
+      <figure data-k="desain"><img src="assets/karya/x/kkuwa-fifa.jpg" alt="Paket nobar Piala Dunia" loading="lazy"><figcaption><b>Paket nobar Piala Dunia</b><small>Desain</small></figcaption></figure>
+      <figure data-k="event"><img src="assets/karya/x/bday-1.jpg" alt="Ulang tahun · Kkuwa" loading="lazy"><figcaption><b>Ulang tahun · Kkuwa</b><small>Event · Ulang tahun</small></figcaption></figure>
+      <figure data-k="produk"><img src="assets/karya/x/kreo-kopi.jpg" alt="Kopi · Kopi Kreo" loading="lazy"><figcaption><b>Kopi · Kopi Kreo</b><small>Foto produk</small></figcaption></figure>
+      <figure data-k="video" class="vid" data-cursor="Putar"><video src="assets/karya/video/bubulak.mp4" poster="assets/karya/video/bubulak.jpg" preload="none" playsinline controls></video><span class="play"><i>&#9654;</i></span><figcaption><b>KKA Bubulak · Konten</b><small>Video · Reels</small></figcaption></figure>
+      <figure data-k="desain"><img src="assets/karya/x/kkuwa-menu-cover.jpg" alt="Buku menu · Kkuwa" loading="lazy"><figcaption><b>Buku menu · Kkuwa</b><small>Desain · Menu</small></figcaption></figure>
+      <figure data-k="produk"><img src="assets/karya/x/kreo-mie.jpg" alt="Mie · Kopi Kreo" loading="lazy"><figcaption><b>Mie · Kopi Kreo</b><small>Foto produk</small></figcaption></figure>
+      <figure class="logo" data-k="logo"><img src="assets/karya/x/logo-kreo.png" alt="Logo Kopi Kreo" loading="lazy"><figcaption><b>Kopi Kreo</b><small>Logo</small></figcaption></figure>
+      <figure data-k="desain"><img src="assets/karya/x/kreo-nobar.jpg" alt="Jadwal nobar · Kopi Kreo" loading="lazy"><figcaption><b>Jadwal nobar · Kopi Kreo</b><small>Desain</small></figcaption></figure>
+      <figure data-k="event"><img src="assets/karya/x/bday-dekor.jpg" alt="Dekor ulang tahun" loading="lazy"><figcaption><b>Dekor ulang tahun</b><small>Event · Dekor</small></figcaption></figure>
+      <figure data-k="produk"><img src="assets/karya/x/kreo-burger.jpg" alt="Burger · Kopi Kreo" loading="lazy"><figcaption><b>Burger · Kopi Kreo</b><small>Foto produk</small></figcaption></figure>
+      <figure data-k="video" class="vid" data-cursor="Putar"><video src="assets/karya/video/dj-adytia.mp4" poster="assets/karya/video/dj-adytia.jpg" preload="none" playsinline controls></video><span class="play"><i>&#9654;</i></span><figcaption><b>DJ Adytia · Night party</b><small>Video · Motion</small></figcaption></figure>
+      <figure data-k="desain"><img src="assets/karya/x/kreo-livemusic.jpg" alt="Live music · Kopi Kreo" loading="lazy"><figcaption><b>Live music · Kopi Kreo</b><small>Desain</small></figcaption></figure>
+      <figure data-k="produk"><img src="assets/karya/x/mku-sate.jpg" alt="Sate · MKU" loading="lazy"><figcaption><b>Sate · MKU</b><small>Foto produk</small></figcaption></figure>
+      <figure class="logo" data-k="logo"><img src="assets/karya/x/logo-mku.png" alt="Logo Sate MKU" loading="lazy"><figcaption><b>Sate MKU</b><small>Logo</small></figcaption></figure>
+      <figure data-k="desain"><img src="assets/karya/x/mku-ayam.jpg" alt="Promo · MKU" loading="lazy"><figcaption><b>Promo · MKU</b><small>Desain</small></figcaption></figure>
+      <figure data-k="event"><img src="assets/karya/x/salsabila-1.jpg" alt="Ulang tahun Salsabila" loading="lazy"><figcaption><b>Ulang tahun Salsabila</b><small>Event · Panggung</small></figcaption></figure>
+      <figure data-k="produk"><img src="assets/karya/x/winforest-view.jpg" alt="View Winforest" loading="lazy"><figcaption><b>View Winforest</b><small>Foto · Area</small></figcaption></figure>
+      <figure data-k="video" class="vid" data-cursor="Putar"><video src="assets/karya/video/videotron-kkuwa.mp4" poster="assets/karya/video/videotron-kkuwa.jpg" preload="none" playsinline controls></video><span class="play"><i>&#9654;</i></span><figcaption><b>Videotron nobar · Kkuwa</b><small>Video · Videotron</small></figcaption></figure>
+      <figure data-k="desain"><img src="assets/karya/x/sv-carousel-3.jpg" alt="Soundventure · Carousel" loading="lazy"><figcaption><b>Soundventure · Carousel</b><small>Desain</small></figcaption></figure>
+      <figure data-k="produk"><img src="assets/karya/x/rimba-menu.jpg" alt="Menu · KKA Rimba" loading="lazy"><figcaption><b>Menu · KKA Rimba</b><small>Foto produk</small></figcaption></figure>
+      <figure class="logo" data-k="logo"><img src="assets/karya/x/logo-pgr.png" alt="Logo Puncak Graha Raya" loading="lazy"><figcaption><b>Puncak Graha Raya</b><small>Logo</small></figcaption></figure>
+      <figure data-k="desain"><img src="assets/karya/x/sv-carousel-2.jpg" alt="Soundventure · Lineup" loading="lazy"><figcaption><b>Soundventure · Lineup</b><small>Desain</small></figcaption></figure>
+      <figure data-k="event"><img src="assets/karya/x/salsabila-2.jpg" alt="Ulang tahun Salsabila" loading="lazy"><figcaption><b>Ulang tahun Salsabila</b><small>Event · Tamu</small></figcaption></figure>
+      <figure data-k="video" class="vid" data-cursor="Putar"><video src="assets/karya/video/nobar-videotron.mp4" poster="assets/karya/video/nobar-videotron.jpg" preload="none" playsinline controls></video><span class="play"><i>&#9654;</i></span><figcaption><b>Nobar Piala Dunia · Videotron</b><small>Video · Videotron</small></figcaption></figure>
+      <figure data-k="desain"><img src="assets/karya/x/sv-senja.jpg" alt="Soundventure · Feed senja" loading="lazy"><figcaption><b>Soundventure · Feed senja</b><small>Desain</small></figcaption></figure>
+      <figure class="logo" data-k="logo"><img src="assets/karya/x/logo-petualang.png" alt="Logo Petualang Raya" loading="lazy"><figcaption><b>Petualang Raya</b><small>Logo</small></figcaption></figure>
+      <figure data-k="desain"><img src="assets/karya/x/winforest-diskon.jpg" alt="Promo · Winforest" loading="lazy"><figcaption><b>Promo · Winforest</b><small>Desain</small></figcaption></figure>
+      <figure data-k="event"><img src="assets/karya/x/bubulak-tari.jpg" alt="Tarian · KKA Bubulak" loading="lazy"><figcaption><b>Tarian · KKA Bubulak</b><small>Event · Foto</small></figcaption></figure>
+      <figure data-k="video" class="vid" data-cursor="Putar"><video src="assets/karya/video/konten-staff.mp4" poster="assets/karya/video/konten-staff.jpg" preload="none" playsinline controls></video><span class="play"><i>&#9654;</i></span><figcaption><b>POV staff baru</b><small>Video · Reels</small></figcaption></figure>
+      <figure data-k="desain"><img src="assets/karya/x/kimba.jpg" alt="Karakter Kimba & Kimci" loading="lazy"><figcaption><b>Karakter Kimba & Kimci</b><small>Desain · Ilustrasi</small></figcaption></figure>
+      <figure data-k="desain"><img src="assets/karya/x/adam-bastian.jpg" alt="Live music · Adam Bastian" loading="lazy"><figcaption><b>Live music · Adam Bastian</b><small>Desain</small></figcaption></figure>
+      <figure data-k="event"><img src="assets/karya/x/bubulak-tari-2.jpg" alt="Tarian · KKA Bubulak" loading="lazy"><figcaption><b>Tarian · KKA Bubulak</b><small>Event · Foto</small></figcaption></figure>
+      <figure data-k="video" class="vid" data-cursor="Putar"><video src="assets/karya/video/konten-kmb.mp4" poster="assets/karya/video/konten-kmb.jpg" preload="none" playsinline controls></video><span class="play"><i>&#9654;</i></span><figcaption><b>Konten LPK KMB</b><small>Video · Reels</small></figcaption></figure>
+      <figure data-k="desain"><img src="assets/karya/x/dj-adytia.jpg" alt="DJ Adytia Kusuma" loading="lazy"><figcaption><b>DJ Adytia Kusuma</b><small>Desain</small></figcaption></figure>
+      <figure data-k="desain"><img src="assets/karya/x/dj-arka.jpg" alt="DJ Arka · Markas" loading="lazy"><figcaption><b>DJ Arka · Markas</b><small>Desain</small></figcaption></figure>
+      <figure data-k="event"><img src="assets/karya/x/kkuwa-tari-api.jpg" alt="Tari api · Kkuwa" loading="lazy"><figcaption><b>Tari api · Kkuwa</b><small>Event · Foto</small></figcaption></figure>
+      <figure data-k="desain"><img src="assets/karya/x/edukasi-reptil.jpg" alt="Edukasi Reptil · Kkuwa" loading="lazy"><figcaption><b>Edukasi Reptil · Kkuwa</b><small>Desain · Reptil</small></figcaption></figure>
+      <figure data-k="desain"><img src="assets/karya/x/edukasi-reptil-2.jpg" alt="Edukasi Reptil · Jadwal" loading="lazy"><figcaption><b>Edukasi Reptil · Jadwal</b><small>Desain · Reptil</small></figcaption></figure>
+      <figure data-k="event"><img src="assets/karya/x/kkuwa-tari.jpg" alt="Tarian · Kkuwa" loading="lazy"><figcaption><b>Tarian · Kkuwa</b><small>Event · Foto</small></figcaption></figure>
+      <figure data-k="desain"><img src="assets/karya/x/ent-weekly.jpg" alt="Entertainment weekly" loading="lazy"><figcaption><b>Entertainment weekly</b><small>Desain</small></figcaption></figure>
+      <figure data-k="desain"><img src="assets/karya/x/glanic.jpg" alt="Live music · Glanic" loading="lazy"><figcaption><b>Live music · Glanic</b><small>Desain</small></figcaption></figure>
+      <figure data-k="event"><img src="assets/karya/x/konser-crowd.jpg" alt="Konser · Penonton" loading="lazy"><figcaption><b>Konser · Penonton</b><small>Event · Foto</small></figcaption></figure>
+      <figure data-k="desain"><img src="assets/karya/x/triwasta-2.jpg" alt="Live music · Triwasta" loading="lazy"><figcaption><b>Live music · Triwasta</b><small>Desain</small></figcaption></figure>
+      <figure data-k="desain"><img src="assets/karya/x/aerobik.jpg" alt="Morning aerobik · Kkuwa" loading="lazy"><figcaption><b>Morning aerobik · Kkuwa</b><small>Desain</small></figcaption></figure>
+      <figure data-k="event"><img src="assets/karya/x/konser-gitar.jpg" alt="Konser · Gitaris" loading="lazy"><figcaption><b>Konser · Gitaris</b><small>Event · Foto</small></figcaption></figure>
+      <figure data-k="desain"><img src="assets/karya/x/ml-winforest.jpg" alt="Mobile Legends · Winforest" loading="lazy"><figcaption><b>Mobile Legends · Winforest</b><small>Desain · Event</small></figcaption></figure>
+      <figure data-k="desain"><img src="assets/karya/x/pentas-halloween.jpg" alt="Pentas Seni · Halloween" loading="lazy"><figcaption><b>Pentas Seni · Halloween</b><small>Desain</small></figcaption></figure>
+      <figure data-k="desain"><img src="assets/karya/x/uncle-fest.jpg" alt="Uncle Festival Musik Pelajar" loading="lazy"><figcaption><b>Uncle Festival Musik Pelajar</b><small>Desain · Event</small></figcaption></figure>
+    </div>
+    <div class="arsip-more"><button class="btn" id="arsipMore">Tampilkan lebih banyak</button></div>
+  </div>
+</section>
+<section id="studi-kasus">
+  <div class="wrap">
+    <div class="head">
+      <p class="label">Studi kasus / <b>The Origin of Rimba</b></p>
+      <div class="rv">
+        <h2 class="two-tone">1.100+ penonton.<br><em>Begini ceritanya.</em></h2>
+        <p>Konser Symforest x Kkuwa bersama eńau &amp; Parade Hujan. Saya pegang dari konsep pertama sampai laporan keuangan terakhir. Scroll untuk mengikuti perjalanannya.</p>
+      </div>
+    </div>
+    <div class="case">
+      <aside class="case-side rv">
+        <span class="label">Ringkasan proyek</span>
+        <h3>The Origin of Rimba</h3>
+        <dl>
+          <div><dt>Event</dt><dd>Konser Symforest x Kkuwa · eńau &amp; Parade Hujan · Jumat, 6 Nov 2026 · Kkuwa Koffie &amp; Space, Puncak Bogor</dd></div>
+          <div><dt>Peran saya</dt><dd><ul class="jobs">
+            <li><b>Pra-event:</b> konseptor awal, perencanaan, RAB, dealing artis</li>
+            <li><b>Produksi:</b> persiapan produksi dan pitching vendor</li>
+            <li><b>Hari-H:</b> show director</li>
+            <li><b>Pasca-event:</b> closing finance</li>
+          </ul></dd></div>
+          <div><dt>Tantangan</dt><dd>Mengemas dua artis jadi pertunjukan yang layak dibayar Rp149–189rb per tiket. Di tim, hanya saya yang sudah pernah menangani konser (Soundventure bersama Rizky Febian), jadi pengalaman itu jadi landasan dan kesalahan sebelumnya jadi pelajaran.</dd></div>
+          <div><dt>Tim</dt><dd>Anrha Business Support (sponsorship), Tim Petualang (konsep tarian), tim floor dibantu anak-anak Operation, dan Kitchen untuk konsumsi.</dd></div>
+        </dl>
+        <div class="big">1.100+<small>penonton hadir · 950 tiket terjual · sponsor Djarum Coklat</small></div>
+      </aside>
+      <div class="tl" id="tl">
+        <span class="fill" id="tlFill"></span>
+        <div class="tl-item"><span class="when">JULI – AGUSTUS</span><h4>Konsep &amp; perencanaan</h4><p>Membangun konsep The Origin of Rimba dari nol, menyusun perencanaan, dan membuat RAB.</p></div>
+        <div class="tl-item"><span class="when">AKHIR SEPTEMBER</span><h4>Tiket dibuka</h4><p>Tiket Festival Rp149rb dan VIP Rp189rb mulai dijual.</p></div>
+        <div class="tl-item"><span class="when">OKTOBER</span><h4>Dealing artis &amp; produksi</h4><p>Dealing dengan eńau &amp; Parade Hujan, lalu rundown, checklist produksi, dan pitching vendor. Sponsorship Djarum Coklat senilai Rp30 juta masuk lewat tim Business Support, sementara Tim Petualang menyiapkan konsep tarian.</p></div>
+        <div class="tl-item"><span class="when">30 OKT – 3 NOV</span><h4>Dorong penjualan</h4><p>Tiket ditawarkan dalam bentuk blok dengan harga bertingkat ke jaringan sekitar Puncak: villa dan hotel, EO gathering, open trip dan jastip konser, sampai komunitas kampus.</p></div>
+        <div class="tl-item"><span class="when">6 NOV · HARI-H</span><h4>Panggung menyala</h4><p>Saya jadi show director. Lebih dari 1.100 orang memadati Kkuwa dari sore sampai malam, dan keempat benefit sponsor terlaksana.</p><div class="ph-sm"><img src="assets/rimba/drone-malam.jpg" alt="Panggung The Origin of Rimba menyala di malam hari" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div></div>
+        <div class="tl-item"><span class="when">SETELAH EVENT</span><h4>Closing &amp; laporan</h4><p>Memastikan closing finance beres dan menyusun laporan untuk sponsor.</p></div>
+        <div class="tl-item"><span class="when">YANG SAYA BAWA PULANG</span><h4>Belajar dari dinamika</h4><p>Banyak dinamika di jalan, sampai sempat kehilangan kepercayaan diri. Tapi eventnya pecah tanpa banyak kesalahan, dan itu yang paling berkesan buat saya.</p><div class="ph-sm"><img src="assets/rimba/penonton-padat.jpg" alt="Penonton The Origin of Rimba" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:50% 45%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proses">  <div class="wrap">
+    <div class="head">
+      <p class="label">04 / Cara kerja</p>
+      <div class="rv">
+        <h2 class="two-tone">Pahami. Rancang.<br><em>Jalankan.</em></h2>
+        <p>Tiga langkah yang saya pakai, baik untuk kampanye konten, produksi video, maupun konser.</p>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step rv"><h3>Pahami brief-nya</h3><p>Kebutuhan, audiens, dan target dibahas sampai jelas, lalu dirangkum jadi brief kreatif.</p><div class="bar"></div></div>
+      <div class="step rv"><h3>Rancang konsepnya</h3><p>Konsep visual, rundown, dan pembagian tugas tim disusun supaya semua orang tahu perannya.</p><div class="bar"></div></div>
+      <div class="step rv"><h3>Jalankan sampai tuntas</h3><p>Produksi di lapangan, editing, sampai materi tayang atau panggung menyala.</p><div class="bar"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="pengalaman">
+  <div class="wrap">
+    <div class="head">
+      <p class="label">05 / Pengalaman</p>
+      <div class="rv"><h2 class="two-tone">Jejak<br><em>perjalanan.</em></h2></div>
+    </div>
+    <div class="timeline">
+      <div class="row rv"><span class="yr">2026</span><h3>Digital Marketing<small>Anrha Group</small></h3><p>Mengoordinasikan tim kreatif untuk konten dan materi promosi outlet; menyusun konsep kampanye, brief konten, dan penawaran sponsor.</p></div>
+      <div class="row rv"><span class="yr">Jan 2024 — Feb 2026</span><h3>Desainer Grafis<small>PT Biru Solution Group</small></h3><p>Materi feed Instagram, banner, brosur, dan presentasi klien, dengan identitas merek yang konsisten di berbagai kanal.</p></div>
+      <div class="row rv"><span class="yr">Jul 2021 — Des 2023</span><h3>Videografer<small>Everlasting Agency</small></h3><p>Produksi video dari konsep hingga editing akhir: konten media sosial, iklan digital, dan video profil perusahaan.</p></div>
+      <div class="row rv"><span class="yr">Des 2019 — Jun 2021</span><h3>Videografer Event<small>Galaxy Adventure</small></h3><p>Merekam acara dan momen candid peserta, lalu menyunting jadi video promosi dan dokumentasi.</p></div>
+      <div class="row rv"><span class="yr">2018 — 2019</span><h3>Head Keeper (Relawan)<small>Ciliwung Herpetarium</small></h3><p>Menjalankan peran Head Keeper dalam kegiatan pemeliharaan reptil.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="tentang">
+  <div class="wrap about">
+    <div class="portrait rv">
+      <!-- Ganti dengan foto: <img src="assets/foto-erico.jpg" alt="Foto Erico Bangkit Nadeak"> -->
+      <div class="ph">FOTO ERICO</div>
+      <div class="badge"><strong>Erico Bangkit Nadeak</strong><span>Marcomm · Event · Video · Bogor</span></div>
+    </div>
+    <div class="rv">
+      <p class="label">06 / Tentang saya</p>
+      <h2 class="two-tone">Kreatif di lapangan,<br><em>sabar di kandang.</em></h2>
+      <p>Saya memulai dari kamera: merekam acara dan menyunting video promosi. Dari sana saya merambah ke desain grafis, digital marketing, lalu produksi konser sebagai penyelenggara dan show director.</p>
+      <p>Di luar kerja kreatif, saya merawat reptil sejak 2012, khususnya ular Indonesia. Kebiasaan merawat satwa itu yang membentuk cara kerja saya: teliti, konsisten, dan tidak buru-buru.</p>
+      <div class="chips"><span>Konsep kampanye</span><span>Desain grafis</span><span>Videografi</span><span>Video editing</span><span>Show directing</span><span>Perawatan reptil</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Teks bergaris putus-putus warna peach (class="isi") = bagian yang perlu lo isi sendiri -->
+<section id="luar-kerja">
+  <div class="wrap">
+    <div class="head">
+      <p class="label">07 / Di luar kerja</p>
+      <div class="rv">
+        <h2 class="two-tone">Yang nggak ada<br><em>di CV.</em></h2>
+        <p>Sedikit cerita soal hal-hal yang bikin saya tetap waras di antara deadline, rundown, dan timeline editing.</p>
+      </div>
+    </div>
+    <div class="life">
+      <article class="fact story rv">
+        <span class="k">Cerita · Kenapa ular?</span>
+        <div>
+          <h3 class="two-tone">Dimulai 2012,<br><em>nggak pernah berhenti.</em></h3>
+          <p>Dari kecil saya memang suka hewan. Waktu lihat saudara memelihara ular, saya langsung tertarik, lalu mulai pelihara sendiri. Lama-lama hobi itu saya seriusin, sampai serius banget.</p>
+          <p>Dari hobi di rumah, saya sempat jadi Head Keeper relawan di Ciliwung Herpetarium (2018–2019). Sampai sekarang yang paling saya suka adalah ular asli Indonesia.</p>
+        </div>
+        <span class="scale-bg" aria-hidden="true"></span>
+      </article>
+      <article class="fact rv">
+        <span class="k">Ular pertama</span>
+        <p><b class="snake-name">Reticulated python</b> alias sanca kembang. Ular di bagian atas halaman ini motifnya diambil dari jenis yang sama.</p>
+      </article>
+      <article class="fact rv">
+        <span class="k">Merawat reptil</span>
+        <span class="big">2012</span>
+        <p>Tahun pertama, dan belum pernah berhenti.</p>
+      </article>
+      <article class="fact rv">
+        <span class="k">Panggung paling berkesan</span>
+        <p>The Origin of Rimba. Banyak dinamika sampai sempat kehilangan kepercayaan diri, tapi akhirnya pecah tanpa banyak kesalahan.</p>
+      </article>
+      <article class="fact rv">
+        <span class="k">Basecamp</span>
+        <span class="big">Bogor</span>
+        <p>Kota hujan, cocok buat ngedit sampai pagi.</p>
+      </article>
+      <article class="fact wide rv">
+        <span class="k now"><i></i>Lagi dikerjain sekarang</span>
+        <p>Breeding ball python. Dari merawat, sekarang naik level ke mengembangbiakkan.</p>
+      </article>
+      <article class="fact wide rv">
+        <span class="k">Di luar layar &amp; panggung</span>
+        <p>Ngulik. Saya pengin tahu banyak hal dan pengin bisa semuanya. Itu juga yang bikin saya nyebur ke konten, video, event, sampai satwa sekaligus.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="track">
+  <span>Konten.</span><span>Event.</span><span>Video.</span><span>Reptil.</span>
+</div></div>
+
+<section id="kontak" class="contact">
+  <div class="wrap rv">
+    <p class="label">08 / Langkah berikutnya</p>
+    <h2 class="two-tone">Punya proyek?<br><em>Ayo ngobrol.</em></h2>
+    <p>Konten, video, konser, atau lowongan keeper satwa: ceritakan kebutuhan Anda, saya balas secepatnya.</p>
+    <a href="https://wa.me/6281314332958" class="btn btn-primary" data-wa target="_blank" rel="noopener">Chat WhatsApp →</a>
+    <div class="cv">
+      <a href="assets/CV_Erico.pdf" download="CV_Erico_Bangkit_Nadeak.pdf">UNDUH CV (PDF) ↓</a>
+      <a href="https://instagram.com/ericonadeak" target="_blank" rel="noopener">INSTAGRAM @ERICONADEAK ↗</a>
+      <a href="mailto:ericonadeak13@gmail.com">ERICONADEAK13@GMAIL.COM ↗</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<section class="outro" aria-label="Penutup">
+  <p>Terima kasih sudah mampir sampai bawah.</p>
+  <div class="giant" id="giant" aria-label="Erico">Erico<span class="dot">.</span></div>
+</section>
+
+<footer><div class="wrap label"><span>© <span id="yr"></span> Erico Bangkit Nadeak · Bogor</span><span><a href="https://instagram.com/ericonadeak" target="_blank" rel="noopener">Instagram</a> · <a href="mailto:ericonadeak13@gmail.com">Email</a> · <a href="https://wa.me/6281314332958" target="_blank" rel="noopener">WhatsApp</a></span></div></footer>
+
+<script>
+// Intro
+const h=new Date().getHours();
+document.getElementById('greet').textContent=h<11?'Selamat pagi.':h<15?'Selamat siang.':h<18?'Selamat sore.':'Selamat malam.';
+const clk=()=>document.getElementById('clock').textContent=new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+clk();setInterval(clk,10000);
+const intro=document.getElementById('intro');
+// ===== Status ketersediaan (ubah di sini) =====
+document.getElementById('statusTxt').textContent='Terbuka untuk proyek & posisi baru';
+
+// ===== Jalur pengunjung (ubah teks di sini) =====
+const WA='6281314332958';
+const JALUR=[
+  {nama:'Brand / bisnis',h:'Konten yang hidup.<br><em>Brand yang diingat.</em>',
+   p:'Saya menerjemahkan kebutuhan brand jadi brief kreatif, desain, dan video, lalu mengoordinasikan tim sampai materi siap tayang.',
+   wa:'Halo Erico, saya mau diskusi soal kampanye dan konten untuk brand saya.'},
+  {nama:'Promotor / EO',h:'Dari persiapan<br><em>sampai panggung menyala.</em>',
+   p:'Konseptor, produksi, dan show director konser. Di The Origin of Rimba saya pegang dari konsep sampai closing finance, dan 1.100+ penonton hadir.',
+   wa:'Halo Erico, saya mau diskusi soal produksi event / konser.'},
+  {nama:'Agensi / PH',h:'Dari konsep visual<br><em>sampai potongan terakhir.</em>',
+   p:'Videografer dan editor sejak 2019: konten media sosial, iklan digital, video profil perusahaan, dan dokumentasi event.',
+   wa:'Halo Erico, saya mau diskusi soal produksi video.'},
+  {nama:'Kebun binatang',h:'Merawat reptil<br><em>sejak 2012.</em>',
+   p:'Fokus pada ular Indonesia dan pernah menjadi Head Keeper relawan di Ciliwung Herpetarium. Siap membawa pengalaman itu sebagai keeper satwa.',
+   wa:'Halo Erico, saya ingin berbicara soal posisi keeper satwa.'}
+];
+const DEF={h:document.getElementById('heroH').innerHTML,p:document.getElementById('heroP').textContent,
+  wa:'Halo Erico, saya lihat portofolio Anda dan ingin ngobrol soal kolaborasi.'};
+const waUrl=m=>`https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
+function applyJalur(j){
+  const d=JALUR[j]||DEF;
+  document.getElementById('heroH').innerHTML=d.h;
+  document.getElementById('heroP').textContent=d.p;
+  document.querySelectorAll('[data-wa]').forEach(a=>{const k=a.dataset.wa;a.href=waUrl(k===''?d.wa:JALUR[+k].wa)});
+  const grid=document.getElementById('bidangGrid'),cards=[...grid.children].sort((a,b)=>a.dataset.i-b.dataset.i);
+  if(j>=0)cards.unshift(...cards.splice(j,1));
+  cards.forEach(c=>{grid.appendChild(c);c.classList.toggle('pick',+c.dataset.i===j)});
+  const mode=document.getElementById('mode');mode.classList.toggle('on',j>=0);
+  document.getElementById('modeTxt').textContent=j>=0?JALUR[j].nama:'';
+  window.dispatchEvent(new CustomEvent('jalur',{detail:j}));
+}
+document.querySelectorAll('#intro [data-j]').forEach(b=>b.onclick=()=>{
+  const j=+b.dataset.j;sessionStorage.jalur=j;applyJalur(j);intro.classList.add('hide');scrollTo(0,0);
+});
+document.getElementById('modeReset').onclick=()=>{intro.classList.remove('hide')};
+if(sessionStorage.jalur!==undefined){intro.classList.add('hide');applyJalur(+sessionStorage.jalur)}else applyJalur(-1);
+
+// ===== Timeline studi kasus: garis terisi saat di-scroll =====
+const tl=document.getElementById('tl'),tlFill=document.getElementById('tlFill'),tlItems=[...tl.querySelectorAll('.tl-item')];
+function tlScroll(){
+  const r=tl.getBoundingClientRect(),mid=innerHeight*.6;
+  tlFill.style.height=Math.max(0,Math.min(r.height,mid-r.top))+'px';
+  tlItems.forEach(it=>it.classList.toggle('lit',it.getBoundingClientRect().top<mid));
+}
+addEventListener('scroll',tlScroll,{passive:true});tlScroll();
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+// Nav mobile
+const nav=document.getElementById('nav');
+document.getElementById('burger').onclick=()=>nav.classList.toggle('open');
+document.querySelectorAll('nav ul a').forEach(a=>a.onclick=()=>nav.classList.remove('open'));
+
+// Marquee
+const t=document.getElementById('track');t.innerHTML+=t.innerHTML;
+
+// Reveal + angka naik
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;e.target.classList.add('in');
+  const c=e.target.querySelector('[data-count]');
+  if(c){const end=+c.dataset.count,sup=c.hasAttribute('data-plus')?'<sup>+</sup>':'';let v=0;
+    const tick=()=>{v=Math.min(end,v+Math.ceil(end/30));c.innerHTML=v.toLocaleString('id-ID')+sup;if(v<end)requestAnimationFrame(tick)};tick();}
+  io.unobserve(e.target);
+}),{threshold:.15});
+document.querySelectorAll('.rv,.step').forEach(el=>io.observe(el));
+</script>
+
+<script>
+// ===== EFEK PREMIUM =====
+(()=>{
+const fine=matchMedia('(pointer:fine)').matches;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lerp=(a,b,t)=>a+(b-a)*t;
+
+
+// --- Teks muncul per kata ---
+function splitWords(el){
+  if(!el)return;let n=0;
+  const walk=node=>{[...node.childNodes].forEach(c=>{
+    if(c.nodeType===3){
+      const frag=document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(w=>{
+        if(!w)return;
+        if(/^\s+$/.test(w)){frag.appendChild(document.createTextNode(' '));return}
+        const o=document.createElement('span');o.className='w';
+        const i=document.createElement('span');i.textContent=w;i.style.setProperty('--d',n++);
+        o.appendChild(i);frag.appendChild(o);
+      });
+      c.replaceWith(frag);
+    }else if(c.nodeType===1&&c.tagName!=='BR')walk(c);
+  })};
+  walk(el);
+}
+const heads=[...document.querySelectorAll('.head h2,.about h2,.contact h2,.fact.story h3,.case-side h3')];
+heads.forEach(splitWords);
+const hero=document.getElementById('heroH');
+function replayHero(){
+  splitWords(hero);const box=hero.closest('.rv');
+  if(box&&box.classList.contains('in')){box.classList.remove('in');void box.offsetWidth;requestAnimationFrame(()=>box.classList.add('in'))}
+}
+replayHero();
+addEventListener('jalur',()=>setTimeout(replayHero,0));
+
+// --- Progress bar, glow, marquee kecepatan scroll ---
+const bar=document.getElementById('progress'),glow=document.getElementById('glow');
+const track=document.getElementById('track');
+let mx=innerWidth/2,my=innerHeight/3,gx=mx,gy=my,lastY=scrollY,vel=0,mq=0;
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
+
+// --- Kursor custom ---
+const cur=document.getElementById('cur'),ring=document.getElementById('curRing');
+let rx=mx,ry=my,rs=1,rsT=1;
+if(fine){
+  document.body.classList.add('has-cur');
+  const setRing=t=>{
+    const lab=t&&t.closest('[data-cursor]'),link=t&&t.closest('a,button,.card,.fact');
+    ring.classList.toggle('label',!!lab);ring.classList.toggle('big',!lab&&!!link);
+    ring.textContent=lab?lab.dataset.cursor:'';
+  };
+  document.addEventListener('pointerover',e=>setRing(e.target));
+  document.addEventListener('pointerdown',e=>{mx=e.clientX;my=e.clientY;rsT=.8});
+  document.addEventListener('pointerup',()=>rsT=1);
+  document.addEventListener('pointercancel',()=>rsT=1);
+}
+
+// --- Tombol magnet ---
+if(fine&&!reduce)document.querySelectorAll('.btn,.enter,.paths button,.cv a,.links a').forEach(b=>{
+  b.style.transition=(getComputedStyle(b).transition||'')+',transform .35s cubic-bezier(.2,.8,.2,1)';
+  b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();
+    b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});
+  b.addEventListener('pointerleave',()=>b.style.transform='');
+});
+
+// --- Spotlight + tilt kartu ---
+document.querySelectorAll('.card,.fact,.step,.case-side').forEach(c=>c.addEventListener('pointermove',e=>{
+  const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');
+}));
+if(fine&&!reduce)document.querySelectorAll('.fact,.work .thumb').forEach(c=>{
+  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    c.style.transition='transform .1s';c.style.transform=`perspective(900px) rotateX(${-y*7}deg) rotateY(${x*9}deg) translateZ(0)`});
+  c.addEventListener('pointerleave',()=>{c.style.transition='transform .7s cubic-bezier(.2,.8,.2,1)';c.style.transform=''});
+});
+
+// --- Nama raksasa: huruf menyala bergiliran saat terlihat ---
+const giant=document.getElementById('giant');
+if(giant){
+  const dot=giant.querySelector('.dot');const txt=giant.firstChild.textContent;giant.firstChild.remove();
+  [...txt].forEach(ch=>{const s=document.createElement('span');s.textContent=ch;giant.insertBefore(s,dot)});
+  const letters=[...giant.querySelectorAll('span:not(.dot)')];
+  new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;
+    letters.forEach((l,i)=>{setTimeout(()=>l.classList.add('lit'),i*120);setTimeout(()=>l.classList.remove('lit'),i*120+900)});
+  },{threshold:.5}).observe(giant);
+}
+
+// --- Loop animasi ---
+function loop(){
+  // progress
+  const max=document.documentElement.scrollHeight-innerHeight;
+  bar.style.transform=`scaleX(${max>0?scrollY/max:0})`;
+  // glow
+  gx=lerp(gx,mx,.06);gy=lerp(gy,my,.06);glow.style.transform=`translate(${gx}px,${gy}px)`;
+  // kursor
+  if(fine){cur.style.transform=`translate(${mx}px,${my}px)`;rx=lerp(rx,mx,.32);ry=lerp(ry,my,.32);rs=lerp(rs,rsT,.2);ring.style.transform=`translate(${rx}px,${ry}px) scale(${rs})`}
+  // marquee: makin cepat & berbalik arah sesuai scroll
+  const dy=scrollY-lastY;lastY=scrollY;vel=lerp(vel,dy,.1);
+  if(track&&!reduce){const dir=vel<-0.5?-1:1;mq-=(.6+Math.min(12,Math.abs(vel))*.9)*dir;
+    const half=track.scrollWidth/2;if(mq<=-half)mq+=half;if(mq>0)mq-=half;
+    track.style.transform=`translateX(${mq}px) skewX(${Math.max(-8,Math.min(8,-vel*.4))}deg)`}
+  requestAnimationFrame(loop);
+}
+loop();
+})();
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+
+// ===== 4 bidang (ubah teks di sini) — urutan dari kepala ke ekor =====
+const stages=[
+  ['Marcomm & konten','Dari brief kampanye sampai materi siap tayang.'],
+  ['Produksi event','Dari persiapan konser sampai panggung menyala.'],
+  ['Videografi','Dari konsep visual sampai potongan terakhir.'],
+  ['Keeper reptil','Merawat ular sejak 2012, pernah Head Keeper relawan.']
+];
+const N=stages.length;
+
+const canvas=document.getElementById('orb3d');
+const box=canvas.parentElement;
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.95;
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(35,1,.1,100);
+camera.position.set(0,0,11);
+
+// Cahaya
+scene.add(new THREE.HemisphereLight(0xf3ece0,0x0e1c29,1.2));
+const key=new THREE.DirectionalLight(0xffffff,2.4);key.position.set(4,6,8);key.castShadow=true;
+key.shadow.mapSize.set(1024,1024);scene.add(key);
+const warm=new THREE.PointLight(0xB66A38,28,20);warm.position.set(-4,-3,4);scene.add(warm);
+
+const root=new THREE.Group();root.rotation.x=-.6;scene.add(root);
+const snake=new THREE.Group();root.add(snake);
+
+// ===== Tekstur sisik (digambar sendiri, tanpa file gambar) =====
+function scaleTexture(){
+  // Motif sanca kembang (Malayopython reticulatus), digambar dengan kode
+  const W=1024,H=256,U=128,MID=128;
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  // dasar emas-zaitun
+  const g=x.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#efe6c8');g.addColorStop(.09,'#d9c58e');g.addColorStop(.2,'#b98f2e');g.addColorStop(.5,'#a07a2a');
+  g.addColorStop(.8,'#b98f2e');g.addColorStop(.91,'#d9c58e');g.addColorStop(1,'#efe6c8');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.lineJoin='round';
+  const poly=(pts,fill,stroke,lw)=>{x.beginPath();pts.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.closePath();
+    if(fill){x.fillStyle=fill;x.fill()}if(stroke){x.strokeStyle=stroke;x.lineWidth=lw;x.stroke()}};
+  for(let k=-U;k<W+U;k+=U){
+    const cx=k+U/2;
+    // jaring hitam di sisi
+    [-1,1].forEach(s=>{
+      poly([[cx-U/2,MID+s*34],[cx,MID+s*96],[cx+U/2,MID+s*34]],null,'#111',9);
+    });
+    // segitiga abu-perak di sisi, dengan bintik putih
+    [-1,1].forEach(s=>{
+      const tg=x.createLinearGradient(cx,MID+s*44,cx,MID+s*104);tg.addColorStop(0,'#b9b7ac');tg.addColorStop(1,'#7d7b72');
+      poly([[cx-30,MID+s*104],[cx+30,MID+s*104],[cx,MID+s*48]],tg,'#141414',6);
+      x.fillStyle='#f4f1e6';x.strokeStyle='#141414';x.lineWidth=3;
+      x.beginPath();x.ellipse(cx,MID+s*66,11,6,0,0,Math.PI*2);x.fill();x.stroke();
+      // bercak hitam kecil di area emas
+      x.fillStyle='#151515';
+      x.beginPath();x.ellipse(cx-U/2+8,MID+s*70,7,10,s*.4,0,Math.PI*2);x.fill();
+      x.beginPath();x.ellipse(cx+U/2-8,MID+s*70,7,10,-s*.4,0,Math.PI*2);x.fill();
+    });
+    // pelana cokelat-tan di punggung (berlian bergaris hitam tebal)
+    const sx=cx+U/2,sg=x.createRadialGradient(sx,MID,6,sx,MID,64);
+    sg.addColorStop(0,'#a89068');sg.addColorStop(1,'#7d6844');
+    poly([[sx-58,MID],[sx-30,MID-56],[sx+30,MID-56],[sx+58,MID],[sx+30,MID+56],[sx-30,MID+56]],sg,'#101010',8);
+    // simpul X hitam di garis punggung
+    poly([[cx-14,MID],[cx,MID-18],[cx+14,MID],[cx,MID+18]],'#101010');
+    x.strokeStyle='#101010';x.lineWidth=6;
+    x.beginPath();x.moveTo(cx,MID-18);x.lineTo(cx-6,MID-40);x.moveTo(cx,MID+18);x.lineTo(cx-6,MID+40);x.stroke();
+  }
+  // sisik kecil di atas semua motif
+  const w=11,h=9;
+  for(let r=0;r<H/h+1;r++)for(let k=0;k<W/w+1;k++){
+    const cx=k*w+(r%2?w/2:0),cy=r*h;
+    x.beginPath();x.moveTo(cx,cy-h*.75);x.lineTo(cx+w/2,cy);x.lineTo(cx,cy+h*.75);x.lineTo(cx-w/2,cy);x.closePath();
+    x.strokeStyle='rgba(0,0,0,.28)';x.lineWidth=1;x.stroke();
+    const s=x.createLinearGradient(cx,cy-h*.75,cx,cy+h*.75);s.addColorStop(0,'rgba(255,250,225,.18)');s.addColorStop(1,'rgba(0,0,0,.08)');
+    x.fillStyle=s;x.fill();
+  }
+  const t=new THREE.CanvasTexture(c);t.wrapS=THREE.RepeatWrapping;t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,1);t.offset.y=.25;t.colorSpace=THREE.SRGBColorSpace;
+  t.anisotropy=8;return t;
+}
+const tex=scaleTexture();
+
+// ===== Badan ular: tabung melingkar yang mengecil ke ekor =====
+const R=2.2,SPAN=Math.PI*2*.9,BODY=.34;
+const pts=[];
+for(let i=0;i<=80;i++){const u=i/80,a=Math.PI*.55-u*SPAN,rr=R+Math.sin(u*Math.PI*6)*.12;
+  pts.push(new THREE.Vector3(Math.cos(a)*rr,Math.sin(a)*rr,Math.sin(u*Math.PI*4)*.28));}
+const curve=new THREE.CatmullRomCurve3(pts);
+const TS=360,RS=20;
+const geo=new THREE.TubeGeometry(curve,TS,BODY,RS,false);
+const taper=u=>u<.06?.82+u*3:u<.55?1:Math.max(.06,1-Math.pow((u-.55)/.45,1.3)*.94);
+const pos=geo.attributes.position,col=new Float32Array(pos.count*3).fill(1);
+for(let i=0;i<pos.count;i++){
+  const u=Math.floor(i/(RS+1))/TS,c=curve.getPointAt(u),s=taper(u);
+  pos.setXYZ(i,c.x+(pos.getX(i)-c.x)*s,c.y+(pos.getY(i)-c.y)*s,c.z+(pos.getZ(i)-c.z)*s);
+}
+geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+const aU=new Float32Array(pos.count);for(let i=0;i<pos.count;i++)aU[i]=Math.floor(i/(RS+1))/TS;
+geo.setAttribute('aU',new THREE.BufferAttribute(aU,1));
+geo.computeVertexNormals();
+
+// ===== Gerak meliuk: gelombang merambat dari kepala ke ekor (dihitung di GPU) =====
+const W={amp:.2,k:17,speed:2.6,zAmp:.16,zk:11,zSpeed:1.9};
+const uTime={value:0};
+const waveGLSL=`
+  float env=.35+.65*smoothstep(0.,.18,aU);
+  float tail=1.-aU*.25;
+  float wv=sin(aU*${W.k.toFixed(1)}-uTime*${W.speed.toFixed(2)})*${W.amp.toFixed(2)}*env*tail;
+  vec2 rad=normalize(position.xy+1e-5);
+  transformed.xy+=rad*wv;
+  transformed.z+=cos(aU*${W.zk.toFixed(1)}-uTime*${W.zSpeed.toFixed(2)})*${W.zAmp.toFixed(2)}*env;`;
+function addWave(m){m.onBeforeCompile=s=>{s.uniforms.uTime=uTime;
+  s.vertexShader='attribute float aU;\nuniform float uTime;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n'+waveGLSL);};}
+// versi JS dari rumus yang sama, dipakai buat kepala
+function waveAt(u,t){const env=.35+.65*Math.min(1,Math.max(0,u/.18)),tail=1-u*.25;
+  return{r:Math.sin(u*W.k-t*W.speed)*W.amp*env*tail,z:Math.cos(u*W.zk-t*W.zSpeed)*W.zAmp*env};}
+
+const bodyMat=new THREE.MeshPhysicalMaterial({map:tex,bumpMap:tex,bumpScale:2.5,vertexColors:true,roughness:.42,clearcoat:.8,clearcoatRoughness:.25,sheen:.35,sheenColor:new THREE.Color(0xf0d9a0)});
+addWave(bodyMat);
+const depthMat=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking});addWave(depthMat);
+const body=new THREE.Mesh(geo,bodyMat);body.customDepthMaterial=depthMat;body.castShadow=body.receiveShadow=true;snake.add(body);
+
+// ===== Kepala, mata, lidah =====
+const p0=curve.getPointAt(0),t0=curve.getTangentAt(0);
+const head=new THREE.Group();head.position.copy(p0).addScaledVector(t0,-.18);
+head.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),t0.clone().negate());snake.add(head);
+const headBase=head.position.clone(),headRad=new THREE.Vector3(p0.x,p0.y,0).normalize(),headQ=head.quaternion.clone();
+const skull=new THREE.Mesh(new THREE.SphereGeometry(1,40,28),new THREE.MeshPhysicalMaterial({color:0x9a8456,roughness:.4,clearcoat:.9,clearcoatRoughness:.2,sheen:.4,sheenColor:new THREE.Color(0xf0d9a0)}));
+skull.scale.set(.36,.24,.68);skull.position.z=.24;skull.castShadow=true;head.add(skull);
+const eyeM=new THREE.MeshPhysicalMaterial({color:0xd9822b,roughness:.15,clearcoat:1,emissive:0x3a1a05});
+const stripe=new THREE.Mesh(new THREE.BoxGeometry(.035,.02,.9),new THREE.MeshStandardMaterial({color:0x111111,roughness:.6}));stripe.position.set(0,.235,.2);head.add(stripe);
+const jaw=new THREE.Mesh(new THREE.SphereGeometry(1,32,20),new THREE.MeshStandardMaterial({color:0xe9dcb8,roughness:.5}));jaw.scale.set(.32,.12,.6);jaw.position.set(0,-.1,.26);head.add(jaw);
+const glintM=new THREE.MeshBasicMaterial({color:0x0a0a0a});
+[-1,1].forEach(sx=>{
+  const e=new THREE.Mesh(new THREE.SphereGeometry(.065,16,12),eyeM);e.position.set(sx*.25,.1,.5);head.add(e);
+  const g=new THREE.Mesh(new THREE.BoxGeometry(.012,.07,.012),glintM);g.position.set(sx*.305,.1,.53);head.add(g);
+});
+const tongue=new THREE.Group();tongue.position.set(0,-.06,.88);head.add(tongue);
+const tM=new THREE.MeshStandardMaterial({color:0xd9705a,roughness:.5});
+const stem=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.28,6),tM);stem.rotation.x=Math.PI/2;stem.position.z=.14;tongue.add(stem);
+[-1,1].forEach(s=>{const f=new THREE.Mesh(new THREE.CylinderGeometry(.008,.01,.12,6),tM);f.rotation.set(Math.PI/2,0,s*.5);f.position.set(s*.025,0,.32);tongue.add(f)});
+
+// Partikel & bayangan
+const dg=new THREE.BufferGeometry(),D=[];
+for(let i=0;i<220;i++){const a=Math.random()*Math.PI*2,r=3.2+Math.random()*1;D.push(Math.cos(a)*r,Math.sin(a)*r,(Math.random()-.5)*.9)}
+dg.setAttribute('position',new THREE.Float32BufferAttribute(D,3));
+const dust=new THREE.Points(dg,new THREE.PointsMaterial({color:0xD8C9B3,size:.03,transparent:true,opacity:.55}));root.add(dust);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(14,14),new THREE.ShadowMaterial({opacity:.35}));floor.position.z=-.9;root.add(floor);
+
+// ===== Pilih bidang: badan dibagi 4 zona (kepala → ekor) =====
+const cNum=document.getElementById('coreNum'),cTxt=document.getElementById('coreTxt'),cap=document.getElementById('orbitCap');
+let cur=0,hover=-1;
+function set(i){cur=i;cNum.textContent='0'+(i+1);cTxt.textContent=stages[i][0];cap.textContent=stages[i][1];}
+set(+sessionStorage.jalur>=0?+sessionStorage.jalur:0);
+let auto=setInterval(()=>set((cur+1)%N),3500);
+addEventListener('jalur',e=>{if(e.detail>=0){set(e.detail);clearInterval(auto);auto=setInterval(()=>set((cur+1)%N),6000)}});
+const zoneOf=u=>Math.min(N-1,Math.floor(u*N));
+const WHITE=new THREE.Color(1,1,1),HOT=new THREE.Color(1.4,1.18,1.05),HV=new THREE.Color(1.18,1.18,1.14),tmp=new THREE.Color();
+const colA=geo.attributes.color;
+let paintLeft=90,lastCur=-2,lastHover=-2;
+function paint(){
+  if(cur!==lastCur||hover!==lastHover){paintLeft=90;lastCur=cur;lastHover=hover}
+  if(paintLeft--<=0)return;
+  for(let i=0;i<colA.count;i++){
+    const z=zoneOf(Math.floor(i/(RS+1))/TS),target=z===cur?HOT:z===hover?HV:WHITE;
+    tmp.setRGB(colA.getX(i),colA.getY(i),colA.getZ(i)).lerp(target,.12);colA.setXYZ(i,tmp.r,tmp.g,tmp.b);
+  }
+  colA.needsUpdate=true;
+}
+
+// Interaksi
+const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
+let lookX=0,lookY=0,gLX=0,gLY=0;addEventListener('pointermove',e=>{gLX=e.clientX/innerWidth*2-1;gLY=e.clientY/innerHeight*2-1},{passive:true});
+let drag=false,lastX=0,spinV=0,spin=0,tiltX=0,tiltY=0,moved=0;
+function pick(e){const r=canvas.getBoundingClientRect();ptr.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
+  ray.setFromCamera(ptr,camera);const h=ray.intersectObject(body)[0];return h?zoneOf(h.uv.x):-1;}
+canvas.addEventListener('pointermove',e=>{
+  hover=pick(e);tiltX=ptr.y*.25;tiltY=ptr.x*.35;
+  if(drag){const dx=e.clientX-lastX;spinV=dx*.006;spin+=spinV;lastX=e.clientX;moved+=Math.abs(dx)}
+  canvas.style.cursor=drag?'grabbing':hover>=0?'pointer':'grab';
+});
+canvas.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;moved=0;canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointerup',e=>{drag=false;if(moved<5){const z=pick(e);if(z>=0){set(z);clearInterval(auto)}}});
+canvas.addEventListener('pointerleave',()=>{hover=-1;tiltX=tiltY=0});
+
+function resize(){const w=box.clientWidth,h=box.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(box);resize();
+
+// Animasi: sisik mengalir, kepala menoleh, lidah menjulur
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let visible=true;new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(box);
+const clock=new THREE.Clock();
+renderer.setAnimationLoop(()=>{
+  if(!visible)return;
+  const t=clock.getElapsedTime();
+  if(!drag){spinV*=.94;spin+=spinV+(reduce?0:.0012)}
+  root.rotation.z=spin;
+  root.rotation.x+=((-.6+tiltX)-root.rotation.x)*.06;
+  root.rotation.y+=(tiltY-root.rotation.y)*.06;
+  if(!reduce){
+    root.position.y=Math.sin(t*.8)*.08;
+    uTime.value=t;
+    tex.offset.x=-t*.035;
+    snake.scale.setScalar(1+Math.sin(t*1.6)*.01); // bernapas
+    // kepala ikut gelombang + menoleh searah liukan
+    const w0=waveAt(0,t),w1=waveAt(.03,t);
+    head.position.copy(headBase).addScaledVector(headRad,w0.r);head.position.z+=w0.z;
+    head.quaternion.copy(headQ);
+    head.rotateY((w1.r-w0.r)*-6);head.rotateX((w1.z-w0.z)*6);head.rotateZ(Math.sin(t*.9)*.1);
+    lookX+=(gLX-lookX)*.05;lookY+=(gLY-lookY)*.05;head.rotateY(lookX*.55);head.rotateX(lookY*.35);
+    const per=hover>=0?1.1:3.2,flick=(t%per)<.45?Math.sin(((t%per)/.45)*Math.PI):0;
+    tongue.scale.set(1,1,Math.max(.01,flick));tongue.rotation.x=Math.sin(t*40)*.15*flick;
+  }
+  paint();
+  dust.rotation.z=-t*.02;
+  renderer.render(scene,camera);
+});
+</script>
+<div class="lb" id="lb" role="dialog" aria-label="Foto"><button class="x" aria-label="Tutup">&times;</button><button class="pv" aria-label="Sebelumnya">&larr;</button><div><img alt=""><p></p></div><button class="nx" aria-label="Berikutnya">&rarr;</button></div>
+<script>
+(()=>{const lb=document.getElementById('lb'),im=lb.querySelector('img'),cap=lb.querySelector('p');let list=[],i=0;
+const show=n=>{i=(n+list.length)%list.length;const f=list[i].querySelector('img');im.src=f.src;im.alt=f.alt;cap.textContent=(list[i].querySelector('figcaption b')||list[i].querySelector('figcaption')).textContent+'  ·  '+(i+1)+' / '+list.length;lb.classList.add('on')};
+document.querySelectorAll('.gal-row').forEach(row=>{const figs=[...row.querySelectorAll('figure')];let down=false,sx=0,sl=0,moved=0;
+  row.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=0;sx=e.clientX;sl=row.scrollLeft});
+  addEventListener('pointermove',e=>{if(!down)return;const d=e.clientX-sx;moved=Math.max(moved,Math.abs(d));if(moved>4)row.classList.add('drag');row.scrollLeft=sl-d});
+  addEventListener('pointerup',()=>{down=false;row.classList.remove('drag')});
+  figs.forEach((f,n)=>f.addEventListener('click',()=>{if(moved<6){list=figs;show(n)}}));
+});
+lb.querySelector('.x').onclick=()=>lb.classList.remove('on');lb.querySelector('.pv').onclick=()=>show(i-1);lb.querySelector('.nx').onclick=()=>show(i+1);
+lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('on')});
+const grid=document.getElementById('arsipGrid'),fl=document.getElementById('filters');
+if(grid&&fl){const figs=[...grid.children];
+  const more=document.getElementById('arsipMore'),STEP=18;let cur='all',shown=STEP;
+  const apply=()=>{const m=figs.filter(f=>cur==='all'||f.dataset.k===cur);figs.forEach(f=>f.classList.add('hide'));m.forEach((f,i)=>{if(i<shown)f.classList.remove('hide')});
+    const left=m.length-shown;more.parentElement.hidden=left<=0;more.textContent='Tampilkan lebih banyak ('+left+' lagi)'};
+  more.onclick=()=>{shown+=STEP;apply()};
+  fl.querySelectorAll('button').forEach(b=>{const k=b.dataset.f,c=k==='all'?figs.length:figs.filter(f=>f.dataset.k===k).length;b.insertAdjacentHTML('beforeend','<span>'+c+'</span>');
+    b.onclick=()=>{fl.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));cur=k;shown=STEP;apply()}});
+  apply();
+  figs.forEach((f,n)=>{const v=f.querySelector('video');
+    if(v){v.addEventListener('play',()=>{f.classList.add('playing');grid.querySelectorAll('video').forEach(o=>{if(o!==v)o.pause()})});v.addEventListener('pause',()=>f.classList.remove('playing'));return}
+    if(f.classList.contains('logo'))return;
+    f.style.cursor='zoom-in';f.addEventListener('click',()=>{list=figs.filter(x=>!x.querySelector('video')&&!x.classList.contains('logo')&&!x.classList.contains('hide'));show(list.indexOf(f))})});
+}
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)});
+})();
+</script>
+</body>
+</html>
