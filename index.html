@@ -183,23 +183,25 @@ nav .btn{padding:.65rem 1.1rem;background:var(--accent);color:var(--bg)}
 .filters button{background:none;border:1px solid var(--line);color:var(--soft);border-radius:99px;padding:.5rem 1.1rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;transition:background .3s,color .3s,border-color .3s}
 .filters button span{color:var(--muted);margin-left:.35rem}
 .filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}.filters button.on span{color:#fbe3d2}
-.arsip{columns:3 300px;column-gap:1.2rem}
-.arsip figure{break-inside:avoid;margin:0 0 1.2rem;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--bg-2);position:relative;transition:opacity .4s,transform .4s}
+.arsip{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.2rem}
+.arsip figure{margin:0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--bg-2);position:relative;display:flex;flex-direction:column}
 .arsip figure.hide{display:none}
-.arsip-more{display:flex;justify-content:center;margin-top:1.6rem}.arsip-more[hidden]{display:none}
-.arsip img,.arsip video{width:100%;height:auto;display:block}
-.arsip figure img{transition:transform .7s}.arsip figure:hover img{transform:scale(1.03)}
-.arsip figure.logo{background:#F1EADF;padding:2.2rem;display:grid;place-items:center}
-.arsip figure.logo img{max-height:150px;width:auto;max-width:100%}
-.arsip figcaption{padding:.9rem 1rem 1rem;display:flex;justify-content:space-between;gap:.8rem;align-items:baseline;border-top:1px solid var(--line);background:var(--bg-2)}
-.arsip figure.logo figcaption{position:absolute;left:0;right:0;bottom:0}
-.arsip figure.logo{padding-bottom:4.6rem}
-.arsip figcaption b{font-weight:500;font-size:.95rem}
-.arsip figcaption small{font-family:var(--mono);font-size:.64rem;letter-spacing:.08em;color:var(--accent-t);white-space:nowrap;text-transform:uppercase}
-.arsip .vid{position:relative}
-.arsip .play{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
-.arsip .play i{width:64px;height:64px;border-radius:50%;background:rgba(182,106,56,.92);display:grid;place-items:center;font-style:normal;color:#fff;font-size:1.3rem;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.arsip .vid.playing .play{display:none}
+.arsip-more{display:flex;justify-content:center;margin-top:2rem}.arsip-more[hidden]{display:none}
+.arsip .media{aspect-ratio:4/5;overflow:hidden;position:relative;background:#111}
+.arsip .media img,.arsip .media video{width:100%;height:100%;object-fit:cover;display:block}
+.arsip figure img{transition:transform .7s}.arsip figure:hover img{transform:scale(1.04)}
+.arsip figure.logo .media{background:#F1EADF;display:grid;place-items:center;padding:18%}
+.arsip figure.logo .media img{object-fit:contain}
+.arsip figure.logo:hover img{transform:none}
+.arsip figure.logo.dark .media{background:#1d2a33}
+.arsip figcaption,.arsip figcaption b{text-align:left;align-items:flex-start;width:auto;max-width:none;margin-left:0;margin-right:0}
+@media(max-width:640px){.arsip{grid-template-columns:1fr 1fr;gap:.7rem}.arsip figcaption{padding:.6rem .7rem .7rem}.arsip figcaption b{font-size:.8rem}.arsip figcaption small{font-size:.55rem}.arsip .play i{width:44px;height:44px;font-size:1rem}.filters{gap:.4rem}.filters button{padding:.45rem .8rem;font-size:.64rem}}
+.arsip figcaption{padding:.85rem 1rem .95rem;display:flex;flex-direction:column;gap:.3rem;border-top:1px solid var(--line);flex:1}
+.arsip figcaption b{font-weight:500;font-size:.92rem;line-height:1.3}
+.arsip figcaption small{font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;color:var(--accent-t);text-transform:uppercase}
+.arsip .play{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;background:linear-gradient(transparent 55%,rgba(0,0,0,.35))}
+.arsip .play i{width:58px;height:58px;border-radius:50%;background:rgba(182,106,56,.92);display:grid;place-items:center;font-style:normal;color:#fff;font-size:1.2rem;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.arsip .vid{cursor:pointer}.arsip .vid.playing .play{display:none}
 .arsip-note{margin-top:1rem;color:var(--muted);font-size:.85rem}
 .lb .x{top:20px;right:20px}.lb .pv{left:20px;top:50%}.lb .nx{right:20px;top:50%}
 .work p{color:var(--muted);font-size:.92rem;margin-top:.3rem;max-width:40rem}
@@ -542,133 +544,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 </section>
 
 <!-- ===== STUDI KASUS: The Origin of Rimba (Symforest x Kkuwa) ===== -->
-<section id="arsip">
-  <div class="wrap">
-    <div class="head">
-      <p class="label">03 / Arsip karya</p>
-      <div class="rv">
-        <h2 class="two-tone">Yang pernah<br><em>saya kerjakan.</em></h2>
-        <p>Desain, foto produk, video, dan logo untuk outlet dan event yang saya pegang. Pilih kategori, video bisa langsung diputar.</p>
-      </div>
-    </div>
-    <div class="filters" id="filters" role="tablist">
-      <button class="on" data-f="all">SEMUA</button><button data-f="event">EVENT</button><button data-f="desain">DESAIN</button><button data-f="produk">FOTO PRODUK</button><button data-f="video">VIDEO</button><button data-f="logo">LOGO</button>
-    </div>
-    <div class="arsip" id="arsipGrid">
-      <figure data-k="video" class="vid" data-cursor="Putar"><video src="assets/karya/video/rimba-drone.mp4" poster="assets/karya/video/rimba-drone.jpg" preload="none" playsinline controls muted></video><span class="play"><i>&#9654;</i></span><figcaption><b>The Origin of Rimba · Drone</b><small>Video · Edit</small></figcaption></figure>
-      <figure data-k="event"><img src="assets/rimba/penonton-padat.jpg" alt="Penonton The Origin of Rimba" loading="lazy"><figcaption><b>The Origin of Rimba · Penonton</b><small>Event · Hari-H</small></figcaption></figure>
-      <figure data-k="event"><img src="assets/rimba/parade-hujan-live.jpg" alt="Parade Hujan tampil di The Origin of Rimba" loading="lazy"><figcaption><b>Parade Hujan · Live</b><small>Event · Hari-H</small></figcaption></figure>
-      <figure data-k="desain"><img src="assets/rimba/d-cara-jual.jpg" alt="Panduan jual tiket The Origin of Rimba di outlet" loading="lazy"><figcaption><b>Panduan jual tiket · Rimba</b><small>Desain</small></figcaption></figure>
-      <figure data-k="event"><img src="assets/rimba/enau-live.jpg" alt="eńau tampil di The Origin of Rimba" loading="lazy"><figcaption><b>eńau · Live</b><small>Event · Hari-H</small></figcaption></figure>
-      <figure data-k="desain"><img src="assets/rimba/d-venue-map.jpg" alt="Venue map The Origin of Rimba" loading="lazy"><figcaption><b>Venue map · Rimba</b><small>Desain</small></figcaption></figure>
-      <figure data-k="event"><img src="assets/rimba/booth-sponsor.jpg" alt="Booth sponsor di The Origin of Rimba" loading="lazy"><figcaption><b>Booth sponsor · Rimba</b><small>Event · Sponsor</small></figcaption></figure>
-      <figure data-k="video" class="vid" data-cursor="Putar"><video src="assets/karya/video/event-highlight.mp4" poster="assets/karya/video/event-highlight.jpg" preload="none" playsinline controls></video><span class="play"><i>&#9654;</i></span><figcaption><b>Event highlight Kkuwa</b><small>Video · Edit</small></figcaption></figure>
-      <figure data-k="event"><img src="assets/karya/kadeudeuh-3.jpg" alt="Penari api di pentas seni Kembali ke Alam Bubulak" loading="lazy"><figcaption><b>Pentas Seni · Kadeudeuh Project</b><small>Event · Foto</small></figcaption></figure>
-      <figure data-k="desain"><img src="assets/karya/sv-story.jpg" alt="Desain story Instagram Soundventure" loading="lazy"><figcaption><b>Soundventure · Story</b><small>Desain</small></figcaption></figure>
-      <figure data-k="produk"><img src="assets/karya/kkuwa-food-1.jpg" alt="Foto produk menu Kkuwa" loading="lazy"><figcaption><b>Menu Kkuwa</b><small>Foto produk</small></figcaption></figure>
-      <figure data-k="desain"><img src="assets/karya/kadeudeuh-poster.jpg" alt="Poster pentas seni Kadeudeuh Project" loading="lazy"><figcaption><b>Pentas Seni · Poster</b><small>Desain</small></figcaption></figure>
-      <figure data-k="video" class="vid" data-cursor="Putar"><video src="assets/karya/video/pagelaran-seni.mp4" poster="assets/karya/video/pagelaran-seni.jpg" preload="none" playsinline controls></video><span class="play"><i>&#9654;</i></span><figcaption><b>Pagelaran seni Bubulak</b><small>Video · Edit</small></figcaption></figure>
-      <figure data-k="produk"><img src="assets/karya/ctm-food-1.jpg" alt="Foto produk nasi bakar KKA Citamiang" loading="lazy"><figcaption><b>Nasi bakar · KKA Citamiang</b><small>Foto produk</small></figcaption></figure>
-      <figure data-k="desain"><img src="assets/karya/triwasta.jpg" alt="Poster live music Triwasta di Kkuwa" loading="lazy"><figcaption><b>Live music · Triwasta</b><small>Desain</small></figcaption></figure>
-      <figure class="logo" data-k="logo"><img src="assets/karya/logo-kkuwa.png" alt="Logo Kkuwa Koffie & Space" loading="lazy"><figcaption><b>Kkuwa Koffie & Space</b><small>Logo</small></figcaption></figure>
-      <figure data-k="event"><img src="assets/karya/kadeudeuh-1.jpg" alt="Penari di pentas seni Kadeudeuh Project" loading="lazy"><figcaption><b>Pentas Seni · Kadeudeuh</b><small>Event · Foto</small></figcaption></figure>
-      <figure data-k="video" class="vid" data-cursor="Putar"><video src="assets/karya/video/soundventure.mp4" poster="assets/karya/video/soundventure.jpg" preload="none" playsinline controls></video><span class="play"><i>&#9654;</i></span><figcaption><b>Soundventure · Promo</b><small>Video · Edit</small></figcaption></figure>
-      <figure data-k="desain"><img src="assets/karya/sv-presale.jpg" alt="Desain presale tiket Soundventure" loading="lazy"><figcaption><b>Soundventure · Presale</b><small>Desain</small></figcaption></figure>
-      <figure data-k="produk"><img src="assets/karya/kkuwa-food-2.jpg" alt="Foto produk smoothie bowl Kkuwa" loading="lazy"><figcaption><b>Smoothie bowl · Kkuwa</b><small>Foto produk</small></figcaption></figure>
-      <figure data-k="desain"><img src="assets/karya/tutur-nada.jpg" alt="Poster live music Tutur Nada" loading="lazy"><figcaption><b>Live music · Tutur Nada</b><small>Desain</small></figcaption></figure>
-      <figure data-k="video" class="vid" data-cursor="Putar"><video src="assets/karya/video/enau-symforest.mp4" poster="assets/karya/video/enau-symforest.jpg" preload="none" playsinline controls></video><span class="play"><i>&#9654;</i></span><figcaption><b>eńau · Symforest x Kkuwa</b><small>Video · Edit</small></figcaption></figure>
-      <figure data-k="produk"><img src="assets/karya/ctm-halloween-1.jpg" alt="Sop buntut menu Halloween KKA Citamiang" loading="lazy"><figcaption><b>Menu Halloween · KKA CTM</b><small>Foto produk</small></figcaption></figure>
-      <figure class="logo" data-k="logo"><img src="assets/karya/logo-soundventure.png" alt="Logo Soundventure" loading="lazy"><figcaption><b>Soundventure</b><small>Logo</small></figcaption></figure>
-      <figure data-k="desain"><img src="assets/karya/nasgor-menu-2.jpg" alt="Desain menu Nasi Goreng Mas Untung" loading="lazy"><figcaption><b>Menu · Nasi Goreng Mas Untung</b><small>Desain</small></figcaption></figure>
-      <figure data-k="event"><img src="assets/karya/kadeudeuh-2.jpg" alt="Penari di pentas seni Kadeudeuh Project" loading="lazy"><figcaption><b>Pentas Seni · Kadeudeuh</b><small>Event · Foto</small></figcaption></figure>
-      <figure data-k="video" class="vid" data-cursor="Putar"><video src="assets/karya/video/wonderful-citamiang.mp4" poster="assets/karya/video/wonderful-citamiang.jpg" preload="none" playsinline controls></video><span class="play"><i>&#9654;</i></span><figcaption><b>Wonderful Citamiang</b><small>Video · Profil outlet</small></figcaption></figure>
-      <figure data-k="produk"><img src="assets/karya/kkuwa-food-4.jpg" alt="Foto produk menu Kkuwa" loading="lazy"><figcaption><b>Menu Kkuwa</b><small>Foto produk</small></figcaption></figure>
-      <figure class="logo" data-k="logo"><img src="assets/karya/logo-symforest.png" alt="Logo Symforest" loading="lazy"><figcaption><b>Symforest</b><small>Logo</small></figcaption></figure>
-      <figure data-k="desain"><img src="assets/karya/nasgor-menu.jpg" alt="Papan menu Nasi Goreng Mas Untung" loading="lazy"><figcaption><b>Papan menu · Nasi Goreng</b><small>Desain</small></figcaption></figure>
-      <figure data-k="produk"><img src="assets/karya/ctm-halloween-2.jpg" alt="Zombie waffle menu Halloween KKA Citamiang" loading="lazy"><figcaption><b>Zombie waffle · KKA CTM</b><small>Foto produk</small></figcaption></figure>
-      <figure data-k="video" class="vid" data-cursor="Putar"><video src="assets/karya/video/kkuwa-area.mp4" poster="assets/karya/video/kkuwa-area.jpg" preload="none" playsinline controls></video><span class="play"><i>&#9654;</i></span><figcaption><b>Area Kkuwa</b><small>Video · Profil outlet</small></figcaption></figure>
-      <figure class="logo" data-k="logo"><img src="assets/karya/logo-winforest.png" alt="Logo Winforest" loading="lazy"><figcaption><b>Winforest</b><small>Logo</small></figcaption></figure>
-      <figure data-k="video" class="vid" data-cursor="Putar"><video src="assets/karya/video/synchronize-bumper.mp4" poster="assets/karya/video/synchronize-bumper.jpg" preload="none" playsinline controls></video><span class="play"><i>&#9654;</i></span><figcaption><b>Synchronize Fest · Bumper</b><small>Video · Bumper</small></figcaption></figure>
-      <figure data-k="desain"><img src="assets/karya/x/kka-diskon17.jpg" alt="Promo 17 Agustus · KKA" loading="lazy"><figcaption><b>Promo 17 Agustus · KKA</b><small>Desain</small></figcaption></figure>
-      <figure data-k="event"><img src="assets/karya/x/kkuwa-dekor.jpg" alt="Dekor acara · Kkuwa" loading="lazy"><figcaption><b>Dekor acara · Kkuwa</b><small>Event · Dekor</small></figcaption></figure>
-      <figure data-k="produk"><img src="assets/karya/x/breew-onion.jpg" alt="Onion ring · Breew & Bowl" loading="lazy"><figcaption><b>Onion ring · Breew & Bowl</b><small>Foto produk</small></figcaption></figure>
-      <figure data-k="video" class="vid" data-cursor="Putar"><video src="assets/karya/video/kalawastu.mp4" poster="assets/karya/video/kalawastu.jpg" preload="none" playsinline controls></video><span class="play"><i>&#9654;</i></span><figcaption><b>Kalawastu · Profil resto</b><small>Video · Profil outlet</small></figcaption></figure>
-      <figure data-k="desain"><img src="assets/karya/x/kka-gratis17.jpg" alt="Minuman gratis 17 Agustus" loading="lazy"><figcaption><b>Minuman gratis 17 Agustus</b><small>Desain</small></figcaption></figure>
-      <figure data-k="produk"><img src="assets/karya/x/kalawastu-1.jpg" alt="Kalawastu · Fine dining" loading="lazy"><figcaption><b>Kalawastu · Fine dining</b><small>Foto produk</small></figcaption></figure>
-      <figure class="logo" data-k="logo"><img src="assets/karya/x/logo-digdaya.png" alt="Logo Digdaya EO" loading="lazy"><figcaption><b>Digdaya EO</b><small>Logo</small></figcaption></figure>
-      <figure data-k="desain"><img src="assets/karya/x/breew-menu.jpg" alt="Menu cetak · Breew & Bowl" loading="lazy"><figcaption><b>Menu cetak · Breew & Bowl</b><small>Desain · Menu</small></figcaption></figure>
-      <figure data-k="event"><img src="assets/karya/x/anrha-tim.jpg" alt="Tim Anrha Group" loading="lazy"><figcaption><b>Tim Anrha Group</b><small>Foto · Tim</small></figcaption></figure>
-      <figure data-k="produk"><img src="assets/karya/x/kalawastu-2.jpg" alt="Kalawastu · Plating" loading="lazy"><figcaption><b>Kalawastu · Plating</b><small>Foto produk</small></figcaption></figure>
-      <figure data-k="video" class="vid" data-cursor="Putar"><video src="assets/karya/video/penanaman-anrha.mp4" poster="assets/karya/video/penanaman-anrha.jpg" preload="none" playsinline controls></video><span class="play"><i>&#9654;</i></span><figcaption><b>Penanaman pohon · Anrha</b><small>Video · CSR</small></figcaption></figure>
-      <figure data-k="desain"><img src="assets/karya/x/bintaro-open.jpg" alt="We are open · KKA Bintaro" loading="lazy"><figcaption><b>We are open · KKA Bintaro</b><small>Desain</small></figcaption></figure>
-      <figure data-k="produk"><img src="assets/karya/x/bubulak-drink.jpg" alt="Minuman · KKA Bubulak" loading="lazy"><figcaption><b>Minuman · KKA Bubulak</b><small>Foto produk</small></figcaption></figure>
-      <figure class="logo" data-k="logo"><img src="assets/karya/x/logo-abs.png" alt="Logo Anrha Business Support" loading="lazy"><figcaption><b>Anrha Business Support</b><small>Logo</small></figcaption></figure>
-      <figure data-k="desain"><img src="assets/karya/x/summer-billboard.jpg" alt="Billboard · KKA Summer" loading="lazy"><figcaption><b>Billboard · KKA Summer</b><small>Desain · Billboard</small></figcaption></figure>
-      <figure data-k="event"><img src="assets/karya/x/rf-kkuwa-1.jpg" alt="Rizky Febian · Kkuwa" loading="lazy"><figcaption><b>Rizky Febian · Kkuwa</b><small>Event · Foto</small></figcaption></figure>
-      <figure data-k="produk"><img src="assets/karya/x/bubulak-drink-2.jpg" alt="Minuman · KKA Bubulak" loading="lazy"><figcaption><b>Minuman · KKA Bubulak</b><small>Foto produk</small></figcaption></figure>
-      <figure data-k="video" class="vid" data-cursor="Putar"><video src="assets/karya/video/kka-rimba.mp4" poster="assets/karya/video/kka-rimba.jpg" preload="none" playsinline controls></video><span class="play"><i>&#9654;</i></span><figcaption><b>KKA Rimba · Profil</b><small>Video · Profil outlet</small></figcaption></figure>
-      <figure data-k="desain"><img src="assets/karya/x/summer-billboard-2.jpg" alt="Billboard arah · KKA Summer" loading="lazy"><figcaption><b>Billboard arah · KKA Summer</b><small>Desain · Billboard</small></figcaption></figure>
-      <figure data-k="produk"><img src="assets/karya/x/ctm-spot.jpg" alt="Suasana malam · KKA CTM" loading="lazy"><figcaption><b>Suasana malam · KKA CTM</b><small>Foto · Spot</small></figcaption></figure>
-      <figure class="logo" data-k="logo"><img src="assets/karya/x/logo-breew.png" alt="Logo Breew & Bowl" loading="lazy"><figcaption><b>Breew & Bowl</b><small>Logo</small></figcaption></figure>
-      <figure data-k="desain"><img src="assets/karya/x/kkuwa-minizoo.jpg" alt="Papan Mini Zoo · Kkuwa" loading="lazy"><figcaption><b>Papan Mini Zoo · Kkuwa</b><small>Desain · Signage</small></figcaption></figure>
-      <figure data-k="event"><img src="assets/karya/x/rf-kkuwa-2.jpg" alt="Penonton Rizky Febian" loading="lazy"><figcaption><b>Penonton Rizky Febian</b><small>Event · Foto</small></figcaption></figure>
-      <figure data-k="produk"><img src="assets/karya/x/kkuwa-area-1.jpg" alt="Area Kkuwa malam" loading="lazy"><figcaption><b>Area Kkuwa malam</b><small>Foto · Area</small></figcaption></figure>
-      <figure data-k="video" class="vid" data-cursor="Putar"><video src="assets/karya/video/olmo.mp4" poster="assets/karya/video/olmo.jpg" preload="none" playsinline controls></video><span class="play"><i>&#9654;</i></span><figcaption><b>Olmo Bed & Breakfast</b><small>Video · Profil</small></figcaption></figure>
-      <figure data-k="desain"><img src="assets/karya/x/kkuwa-champions.jpg" alt="Champions Night · Kkuwa" loading="lazy"><figcaption><b>Champions Night · Kkuwa</b><small>Desain · Event</small></figcaption></figure>
-      <figure data-k="produk"><img src="assets/karya/x/kkuwa-area-2.jpg" alt="Panggung Kkuwa" loading="lazy"><figcaption><b>Panggung Kkuwa</b><small>Foto · Area</small></figcaption></figure>
-      <figure class="logo" data-k="logo"><img src="assets/karya/x/logo-findadv.png" alt="Logo Find Adventure" loading="lazy"><figcaption><b>Find Adventure</b><small>Logo</small></figcaption></figure>
-      <figure data-k="desain"><img src="assets/karya/x/kkuwa-fifa.jpg" alt="Paket nobar Piala Dunia" loading="lazy"><figcaption><b>Paket nobar Piala Dunia</b><small>Desain</small></figcaption></figure>
-      <figure data-k="event"><img src="assets/karya/x/bday-1.jpg" alt="Ulang tahun · Kkuwa" loading="lazy"><figcaption><b>Ulang tahun · Kkuwa</b><small>Event · Ulang tahun</small></figcaption></figure>
-      <figure data-k="produk"><img src="assets/karya/x/kreo-kopi.jpg" alt="Kopi · Kopi Kreo" loading="lazy"><figcaption><b>Kopi · Kopi Kreo</b><small>Foto produk</small></figcaption></figure>
-      <figure data-k="video" class="vid" data-cursor="Putar"><video src="assets/karya/video/bubulak.mp4" poster="assets/karya/video/bubulak.jpg" preload="none" playsinline controls></video><span class="play"><i>&#9654;</i></span><figcaption><b>KKA Bubulak · Konten</b><small>Video · Reels</small></figcaption></figure>
-      <figure data-k="desain"><img src="assets/karya/x/kkuwa-menu-cover.jpg" alt="Buku menu · Kkuwa" loading="lazy"><figcaption><b>Buku menu · Kkuwa</b><small>Desain · Menu</small></figcaption></figure>
-      <figure data-k="produk"><img src="assets/karya/x/kreo-mie.jpg" alt="Mie · Kopi Kreo" loading="lazy"><figcaption><b>Mie · Kopi Kreo</b><small>Foto produk</small></figcaption></figure>
-      <figure class="logo" data-k="logo"><img src="assets/karya/x/logo-kreo.png" alt="Logo Kopi Kreo" loading="lazy"><figcaption><b>Kopi Kreo</b><small>Logo</small></figcaption></figure>
-      <figure data-k="desain"><img src="assets/karya/x/kreo-nobar.jpg" alt="Jadwal nobar · Kopi Kreo" loading="lazy"><figcaption><b>Jadwal nobar · Kopi Kreo</b><small>Desain</small></figcaption></figure>
-      <figure data-k="event"><img src="assets/karya/x/bday-dekor.jpg" alt="Dekor ulang tahun" loading="lazy"><figcaption><b>Dekor ulang tahun</b><small>Event · Dekor</small></figcaption></figure>
-      <figure data-k="produk"><img src="assets/karya/x/kreo-burger.jpg" alt="Burger · Kopi Kreo" loading="lazy"><figcaption><b>Burger · Kopi Kreo</b><small>Foto produk</small></figcaption></figure>
-      <figure data-k="video" class="vid" data-cursor="Putar"><video src="assets/karya/video/dj-adytia.mp4" poster="assets/karya/video/dj-adytia.jpg" preload="none" playsinline controls></video><span class="play"><i>&#9654;</i></span><figcaption><b>DJ Adytia · Night party</b><small>Video · Motion</small></figcaption></figure>
-      <figure data-k="desain"><img src="assets/karya/x/kreo-livemusic.jpg" alt="Live music · Kopi Kreo" loading="lazy"><figcaption><b>Live music · Kopi Kreo</b><small>Desain</small></figcaption></figure>
-      <figure data-k="produk"><img src="assets/karya/x/mku-sate.jpg" alt="Sate · MKU" loading="lazy"><figcaption><b>Sate · MKU</b><small>Foto produk</small></figcaption></figure>
-      <figure class="logo" data-k="logo"><img src="assets/karya/x/logo-mku.png" alt="Logo Sate MKU" loading="lazy"><figcaption><b>Sate MKU</b><small>Logo</small></figcaption></figure>
-      <figure data-k="desain"><img src="assets/karya/x/mku-ayam.jpg" alt="Promo · MKU" loading="lazy"><figcaption><b>Promo · MKU</b><small>Desain</small></figcaption></figure>
-      <figure data-k="event"><img src="assets/karya/x/salsabila-1.jpg" alt="Ulang tahun Salsabila" loading="lazy"><figcaption><b>Ulang tahun Salsabila</b><small>Event · Panggung</small></figcaption></figure>
-      <figure data-k="produk"><img src="assets/karya/x/winforest-view.jpg" alt="View Winforest" loading="lazy"><figcaption><b>View Winforest</b><small>Foto · Area</small></figcaption></figure>
-      <figure data-k="video" class="vid" data-cursor="Putar"><video src="assets/karya/video/videotron-kkuwa.mp4" poster="assets/karya/video/videotron-kkuwa.jpg" preload="none" playsinline controls></video><span class="play"><i>&#9654;</i></span><figcaption><b>Videotron nobar · Kkuwa</b><small>Video · Videotron</small></figcaption></figure>
-      <figure data-k="desain"><img src="assets/karya/x/sv-carousel-3.jpg" alt="Soundventure · Carousel" loading="lazy"><figcaption><b>Soundventure · Carousel</b><small>Desain</small></figcaption></figure>
-      <figure data-k="produk"><img src="assets/karya/x/rimba-menu.jpg" alt="Menu · KKA Rimba" loading="lazy"><figcaption><b>Menu · KKA Rimba</b><small>Foto produk</small></figcaption></figure>
-      <figure class="logo" data-k="logo"><img src="assets/karya/x/logo-pgr.png" alt="Logo Puncak Graha Raya" loading="lazy"><figcaption><b>Puncak Graha Raya</b><small>Logo</small></figcaption></figure>
-      <figure data-k="desain"><img src="assets/karya/x/sv-carousel-2.jpg" alt="Soundventure · Lineup" loading="lazy"><figcaption><b>Soundventure · Lineup</b><small>Desain</small></figcaption></figure>
-      <figure data-k="event"><img src="assets/karya/x/salsabila-2.jpg" alt="Ulang tahun Salsabila" loading="lazy"><figcaption><b>Ulang tahun Salsabila</b><small>Event · Tamu</small></figcaption></figure>
-      <figure data-k="video" class="vid" data-cursor="Putar"><video src="assets/karya/video/nobar-videotron.mp4" poster="assets/karya/video/nobar-videotron.jpg" preload="none" playsinline controls></video><span class="play"><i>&#9654;</i></span><figcaption><b>Nobar Piala Dunia · Videotron</b><small>Video · Videotron</small></figcaption></figure>
-      <figure data-k="desain"><img src="assets/karya/x/sv-senja.jpg" alt="Soundventure · Feed senja" loading="lazy"><figcaption><b>Soundventure · Feed senja</b><small>Desain</small></figcaption></figure>
-      <figure class="logo" data-k="logo"><img src="assets/karya/x/logo-petualang.png" alt="Logo Petualang Raya" loading="lazy"><figcaption><b>Petualang Raya</b><small>Logo</small></figcaption></figure>
-      <figure data-k="desain"><img src="assets/karya/x/winforest-diskon.jpg" alt="Promo · Winforest" loading="lazy"><figcaption><b>Promo · Winforest</b><small>Desain</small></figcaption></figure>
-      <figure data-k="event"><img src="assets/karya/x/bubulak-tari.jpg" alt="Tarian · KKA Bubulak" loading="lazy"><figcaption><b>Tarian · KKA Bubulak</b><small>Event · Foto</small></figcaption></figure>
-      <figure data-k="video" class="vid" data-cursor="Putar"><video src="assets/karya/video/konten-staff.mp4" poster="assets/karya/video/konten-staff.jpg" preload="none" playsinline controls></video><span class="play"><i>&#9654;</i></span><figcaption><b>POV staff baru</b><small>Video · Reels</small></figcaption></figure>
-      <figure data-k="desain"><img src="assets/karya/x/kimba.jpg" alt="Karakter Kimba & Kimci" loading="lazy"><figcaption><b>Karakter Kimba & Kimci</b><small>Desain · Ilustrasi</small></figcaption></figure>
-      <figure data-k="desain"><img src="assets/karya/x/adam-bastian.jpg" alt="Live music · Adam Bastian" loading="lazy"><figcaption><b>Live music · Adam Bastian</b><small>Desain</small></figcaption></figure>
-      <figure data-k="event"><img src="assets/karya/x/bubulak-tari-2.jpg" alt="Tarian · KKA Bubulak" loading="lazy"><figcaption><b>Tarian · KKA Bubulak</b><small>Event · Foto</small></figcaption></figure>
-      <figure data-k="video" class="vid" data-cursor="Putar"><video src="assets/karya/video/konten-kmb.mp4" poster="assets/karya/video/konten-kmb.jpg" preload="none" playsinline controls></video><span class="play"><i>&#9654;</i></span><figcaption><b>Konten LPK KMB</b><small>Video · Reels</small></figcaption></figure>
-      <figure data-k="desain"><img src="assets/karya/x/dj-adytia.jpg" alt="DJ Adytia Kusuma" loading="lazy"><figcaption><b>DJ Adytia Kusuma</b><small>Desain</small></figcaption></figure>
-      <figure data-k="desain"><img src="assets/karya/x/dj-arka.jpg" alt="DJ Arka · Markas" loading="lazy"><figcaption><b>DJ Arka · Markas</b><small>Desain</small></figcaption></figure>
-      <figure data-k="event"><img src="assets/karya/x/kkuwa-tari-api.jpg" alt="Tari api · Kkuwa" loading="lazy"><figcaption><b>Tari api · Kkuwa</b><small>Event · Foto</small></figcaption></figure>
-      <figure data-k="desain"><img src="assets/karya/x/edukasi-reptil.jpg" alt="Edukasi Reptil · Kkuwa" loading="lazy"><figcaption><b>Edukasi Reptil · Kkuwa</b><small>Desain · Reptil</small></figcaption></figure>
-      <figure data-k="desain"><img src="assets/karya/x/edukasi-reptil-2.jpg" alt="Edukasi Reptil · Jadwal" loading="lazy"><figcaption><b>Edukasi Reptil · Jadwal</b><small>Desain · Reptil</small></figcaption></figure>
-      <figure data-k="event"><img src="assets/karya/x/kkuwa-tari.jpg" alt="Tarian · Kkuwa" loading="lazy"><figcaption><b>Tarian · Kkuwa</b><small>Event · Foto</small></figcaption></figure>
-      <figure data-k="desain"><img src="assets/karya/x/ent-weekly.jpg" alt="Entertainment weekly" loading="lazy"><figcaption><b>Entertainment weekly</b><small>Desain</small></figcaption></figure>
-      <figure data-k="desain"><img src="assets/karya/x/glanic.jpg" alt="Live music · Glanic" loading="lazy"><figcaption><b>Live music · Glanic</b><small>Desain</small></figcaption></figure>
-      <figure data-k="event"><img src="assets/karya/x/konser-crowd.jpg" alt="Konser · Penonton" loading="lazy"><figcaption><b>Konser · Penonton</b><small>Event · Foto</small></figcaption></figure>
-      <figure data-k="desain"><img src="assets/karya/x/triwasta-2.jpg" alt="Live music · Triwasta" loading="lazy"><figcaption><b>Live music · Triwasta</b><small>Desain</small></figcaption></figure>
-      <figure data-k="desain"><img src="assets/karya/x/aerobik.jpg" alt="Morning aerobik · Kkuwa" loading="lazy"><figcaption><b>Morning aerobik · Kkuwa</b><small>Desain</small></figcaption></figure>
-      <figure data-k="event"><img src="assets/karya/x/konser-gitar.jpg" alt="Konser · Gitaris" loading="lazy"><figcaption><b>Konser · Gitaris</b><small>Event · Foto</small></figcaption></figure>
-      <figure data-k="desain"><img src="assets/karya/x/ml-winforest.jpg" alt="Mobile Legends · Winforest" loading="lazy"><figcaption><b>Mobile Legends · Winforest</b><small>Desain · Event</small></figcaption></figure>
-      <figure data-k="desain"><img src="assets/karya/x/pentas-halloween.jpg" alt="Pentas Seni · Halloween" loading="lazy"><figcaption><b>Pentas Seni · Halloween</b><small>Desain</small></figcaption></figure>
-      <figure data-k="desain"><img src="assets/karya/x/uncle-fest.jpg" alt="Uncle Festival Musik Pelajar" loading="lazy"><figcaption><b>Uncle Festival Musik Pelajar</b><small>Desain · Event</small></figcaption></figure>
-    </div>
-    <div class="arsip-more"><button class="btn" id="arsipMore">Tampilkan lebih banyak</button></div>
-  </div>
-</section>
 <section id="studi-kasus">
   <div class="wrap">
     <div class="head">
@@ -706,6 +581,135 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
         <div class="tl-item"><span class="when">YANG SAYA BAWA PULANG</span><h4>Belajar dari dinamika</h4><p>Banyak dinamika di jalan, sampai sempat kehilangan kepercayaan diri. Tapi eventnya pecah tanpa banyak kesalahan, dan itu yang paling berkesan buat saya.</p><div class="ph-sm"><img src="assets/rimba/penonton-padat.jpg" alt="Penonton The Origin of Rimba" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:50% 45%"></div></div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ===== ARSIP KARYA ===== -->
+<section id="arsip">
+  <div class="wrap">
+    <div class="head">
+      <p class="label">03 / Arsip karya</p>
+      <div class="rv">
+        <h2 class="two-tone">Yang pernah<br><em>saya kerjakan.</em></h2>
+        <p>Desain, foto produk, video, dan logo untuk outlet dan event yang saya pegang. Pilih kategori, video bisa langsung diputar.</p>
+      </div>
+    </div>
+    <div class="filters" id="filters" role="tablist">
+      <button class="on" data-f="all">SEMUA</button><button data-f="event">EVENT</button><button data-f="desain">DESAIN</button><button data-f="produk">FOTO PRODUK</button><button data-f="video">VIDEO</button><button data-f="logo">LOGO</button>
+    </div>
+    <div class="arsip" id="arsipGrid">
+      <figure data-k="video" class="vid" data-cursor="Putar"><div class="media"><video src="assets/karya/video/rimba-drone.mp4" poster="assets/karya/video/rimba-drone.jpg" preload="none" playsinline muted></video><span class="play"><i>&#9654;</i></span></div><figcaption><b>The Origin of Rimba · Drone</b><small>Video · Edit</small></figcaption></figure>
+      <figure data-k="event"><div class="media"><img src="assets/rimba/penonton-padat.jpg" alt="Penonton The Origin of Rimba" loading="lazy"></div><figcaption><b>The Origin of Rimba · Penonton</b><small>Event · Hari-H</small></figcaption></figure>
+      <figure data-k="event"><div class="media"><img src="assets/rimba/parade-hujan-live.jpg" alt="Parade Hujan tampil di The Origin of Rimba" loading="lazy"></div><figcaption><b>Parade Hujan · Live</b><small>Event · Hari-H</small></figcaption></figure>
+      <figure data-k="desain"><div class="media"><img src="assets/rimba/d-cara-jual.jpg" alt="Panduan jual tiket The Origin of Rimba di outlet" loading="lazy"></div><figcaption><b>Panduan jual tiket · Rimba</b><small>Desain</small></figcaption></figure>
+      <figure data-k="event"><div class="media"><img src="assets/rimba/enau-live.jpg" alt="eńau tampil di The Origin of Rimba" loading="lazy"></div><figcaption><b>eńau · Live</b><small>Event · Hari-H</small></figcaption></figure>
+      <figure data-k="desain"><div class="media"><img src="assets/rimba/d-venue-map.jpg" alt="Venue map The Origin of Rimba" loading="lazy"></div><figcaption><b>Venue map · Rimba</b><small>Desain</small></figcaption></figure>
+      <figure data-k="event"><div class="media"><img src="assets/rimba/booth-sponsor.jpg" alt="Booth sponsor di The Origin of Rimba" loading="lazy"></div><figcaption><b>Booth sponsor · Rimba</b><small>Event · Sponsor</small></figcaption></figure>
+      <figure data-k="video" class="vid" data-cursor="Putar"><div class="media"><video src="assets/karya/video/event-highlight.mp4" poster="assets/karya/video/event-highlight.jpg" preload="none" playsinline></video><span class="play"><i>&#9654;</i></span></div><figcaption><b>Event highlight Kkuwa</b><small>Video · Edit</small></figcaption></figure>
+      <figure data-k="event"><div class="media"><img src="assets/karya/kadeudeuh-3.jpg" alt="Penari api di pentas seni Kembali ke Alam Bubulak" loading="lazy"></div><figcaption><b>Pentas Seni · Kadeudeuh Project</b><small>Event · Foto</small></figcaption></figure>
+      <figure data-k="desain"><div class="media"><img src="assets/karya/sv-story.jpg" alt="Desain story Instagram Soundventure" loading="lazy"></div><figcaption><b>Soundventure · Story</b><small>Desain</small></figcaption></figure>
+      <figure data-k="produk"><div class="media"><img src="assets/karya/kkuwa-food-1.jpg" alt="Foto produk menu Kkuwa" loading="lazy"></div><figcaption><b>Menu Kkuwa</b><small>Foto produk</small></figcaption></figure>
+      <figure data-k="desain"><div class="media"><img src="assets/karya/kadeudeuh-poster.jpg" alt="Poster pentas seni Kadeudeuh Project" loading="lazy"></div><figcaption><b>Pentas Seni · Poster</b><small>Desain</small></figcaption></figure>
+      <figure data-k="video" class="vid" data-cursor="Putar"><div class="media"><video src="assets/karya/video/pagelaran-seni.mp4" poster="assets/karya/video/pagelaran-seni.jpg" preload="none" playsinline></video><span class="play"><i>&#9654;</i></span></div><figcaption><b>Pagelaran seni Bubulak</b><small>Video · Edit</small></figcaption></figure>
+      <figure data-k="produk"><div class="media"><img src="assets/karya/ctm-food-1.jpg" alt="Foto produk nasi bakar KKA Citamiang" loading="lazy"></div><figcaption><b>Nasi bakar · KKA Citamiang</b><small>Foto produk</small></figcaption></figure>
+      <figure data-k="desain"><div class="media"><img src="assets/karya/triwasta.jpg" alt="Poster live music Triwasta di Kkuwa" loading="lazy"></div><figcaption><b>Live music · Triwasta</b><small>Desain</small></figcaption></figure>
+      <figure class="logo" data-k="logo"><div class="media"><img src="assets/karya/logo-kkuwa.png" alt="Logo Kkuwa Koffie & Space" loading="lazy"></div><figcaption><b>Kkuwa Koffie & Space</b><small>Logo</small></figcaption></figure>
+      <figure data-k="event"><div class="media"><img src="assets/karya/kadeudeuh-1.jpg" alt="Penari di pentas seni Kadeudeuh Project" loading="lazy"></div><figcaption><b>Pentas Seni · Kadeudeuh</b><small>Event · Foto</small></figcaption></figure>
+      <figure data-k="video" class="vid" data-cursor="Putar"><div class="media"><video src="assets/karya/video/soundventure.mp4" poster="assets/karya/video/soundventure.jpg" preload="none" playsinline></video><span class="play"><i>&#9654;</i></span></div><figcaption><b>Soundventure · Promo</b><small>Video · Edit</small></figcaption></figure>
+      <figure data-k="desain"><div class="media"><img src="assets/karya/sv-presale.jpg" alt="Desain presale tiket Soundventure" loading="lazy"></div><figcaption><b>Soundventure · Presale</b><small>Desain</small></figcaption></figure>
+      <figure data-k="produk"><div class="media"><img src="assets/karya/kkuwa-food-2.jpg" alt="Foto produk smoothie bowl Kkuwa" loading="lazy"></div><figcaption><b>Smoothie bowl · Kkuwa</b><small>Foto produk</small></figcaption></figure>
+      <figure data-k="desain"><div class="media"><img src="assets/karya/tutur-nada.jpg" alt="Poster live music Tutur Nada" loading="lazy"></div><figcaption><b>Live music · Tutur Nada</b><small>Desain</small></figcaption></figure>
+      <figure data-k="video" class="vid" data-cursor="Putar"><div class="media"><video src="assets/karya/video/enau-symforest.mp4" poster="assets/karya/video/enau-symforest.jpg" preload="none" playsinline></video><span class="play"><i>&#9654;</i></span></div><figcaption><b>eńau · Symforest x Kkuwa</b><small>Video · Edit</small></figcaption></figure>
+      <figure data-k="produk"><div class="media"><img src="assets/karya/ctm-halloween-1.jpg" alt="Sop buntut menu Halloween KKA Citamiang" loading="lazy"></div><figcaption><b>Menu Halloween · KKA CTM</b><small>Foto produk</small></figcaption></figure>
+      <figure class="logo" data-k="logo"><div class="media"><img src="assets/karya/logo-soundventure.png" alt="Logo Soundventure" loading="lazy"></div><figcaption><b>Soundventure</b><small>Logo</small></figcaption></figure>
+      <figure data-k="desain"><div class="media"><img src="assets/karya/nasgor-menu-2.jpg" alt="Desain menu Nasi Goreng Mas Untung" loading="lazy"></div><figcaption><b>Menu · Nasi Goreng Mas Untung</b><small>Desain</small></figcaption></figure>
+      <figure data-k="event"><div class="media"><img src="assets/karya/kadeudeuh-2.jpg" alt="Penari di pentas seni Kadeudeuh Project" loading="lazy"></div><figcaption><b>Pentas Seni · Kadeudeuh · 2</b><small>Event · Foto</small></figcaption></figure>
+      <figure data-k="video" class="vid" data-cursor="Putar"><div class="media"><video src="assets/karya/video/wonderful-citamiang.mp4" poster="assets/karya/video/wonderful-citamiang.jpg" preload="none" playsinline></video><span class="play"><i>&#9654;</i></span></div><figcaption><b>Wonderful Citamiang</b><small>Video · Profil outlet</small></figcaption></figure>
+      <figure data-k="produk"><div class="media"><img src="assets/karya/kkuwa-food-4.jpg" alt="Foto produk menu Kkuwa" loading="lazy"></div><figcaption><b>Menu Kkuwa · 2</b><small>Foto produk</small></figcaption></figure>
+      <figure class="logo dark" data-k="logo"><div class="media"><img src="assets/karya/logo-symforest.png" alt="Logo Symforest" loading="lazy"></div><figcaption><b>Symforest</b><small>Logo</small></figcaption></figure>
+      <figure data-k="desain"><div class="media"><img src="assets/karya/nasgor-menu.jpg" alt="Papan menu Nasi Goreng Mas Untung" loading="lazy"></div><figcaption><b>Papan menu · Nasi Goreng</b><small>Desain</small></figcaption></figure>
+      <figure data-k="produk"><div class="media"><img src="assets/karya/ctm-halloween-2.jpg" alt="Zombie waffle menu Halloween KKA Citamiang" loading="lazy"></div><figcaption><b>Zombie waffle · KKA CTM</b><small>Foto produk</small></figcaption></figure>
+      <figure data-k="video" class="vid" data-cursor="Putar"><div class="media"><video src="assets/karya/video/kkuwa-area.mp4" poster="assets/karya/video/kkuwa-area.jpg" preload="none" playsinline></video><span class="play"><i>&#9654;</i></span></div><figcaption><b>Area Kkuwa</b><small>Video · Profil outlet</small></figcaption></figure>
+      <figure class="logo" data-k="logo"><div class="media"><img src="assets/karya/logo-winforest.png" alt="Logo Winforest" loading="lazy"></div><figcaption><b>Winforest</b><small>Logo</small></figcaption></figure>
+      <figure data-k="video" class="vid" data-cursor="Putar"><div class="media"><video src="assets/karya/video/synchronize-bumper.mp4" poster="assets/karya/video/synchronize-bumper.jpg" preload="none" playsinline></video><span class="play"><i>&#9654;</i></span></div><figcaption><b>Synchronize Fest · Bumper</b><small>Video · Bumper</small></figcaption></figure>
+      <figure data-k="desain"><div class="media"><img src="assets/karya/x/kka-diskon17.jpg" alt="Promo 17 Agustus · KKA" loading="lazy"></div><figcaption><b>Promo 17 Agustus · KKA</b><small>Desain</small></figcaption></figure>
+      <figure data-k="event"><div class="media"><img src="assets/karya/x/kkuwa-dekor.jpg" alt="Dekor acara · Kkuwa" loading="lazy"></div><figcaption><b>Dekor acara · Kkuwa</b><small>Event · Dekor</small></figcaption></figure>
+      <figure data-k="produk"><div class="media"><img src="assets/karya/x/breew-onion.jpg" alt="Onion ring · Breew & Bowl" loading="lazy"></div><figcaption><b>Onion ring · Breew & Bowl</b><small>Foto produk</small></figcaption></figure>
+      <figure data-k="video" class="vid" data-cursor="Putar"><div class="media"><video src="assets/karya/video/kalawastu.mp4" poster="assets/karya/video/kalawastu.jpg" preload="none" playsinline></video><span class="play"><i>&#9654;</i></span></div><figcaption><b>Kalawastu · Profil resto</b><small>Video · Profil outlet</small></figcaption></figure>
+      <figure data-k="desain"><div class="media"><img src="assets/karya/x/kka-gratis17.jpg" alt="Minuman gratis 17 Agustus" loading="lazy"></div><figcaption><b>Minuman gratis 17 Agustus</b><small>Desain</small></figcaption></figure>
+      <figure data-k="produk"><div class="media"><img src="assets/karya/x/kalawastu-1.jpg" alt="Kalawastu · Fine dining" loading="lazy"></div><figcaption><b>Kalawastu · Fine dining</b><small>Foto produk</small></figcaption></figure>
+      <figure class="logo" data-k="logo"><div class="media"><img src="assets/karya/x/logo-digdaya.png" alt="Logo Digdaya EO" loading="lazy"></div><figcaption><b>Digdaya EO</b><small>Logo</small></figcaption></figure>
+      <figure data-k="desain"><div class="media"><img src="assets/karya/x/breew-menu.jpg" alt="Menu cetak · Breew & Bowl" loading="lazy"></div><figcaption><b>Menu cetak · Breew & Bowl</b><small>Desain · Menu</small></figcaption></figure>
+      <figure data-k="event"><div class="media"><img src="assets/karya/x/anrha-tim.jpg" alt="Tim Anrha Group" loading="lazy"></div><figcaption><b>Tim Anrha Group</b><small>Foto · Tim</small></figcaption></figure>
+      <figure data-k="produk"><div class="media"><img src="assets/karya/x/kalawastu-2.jpg" alt="Kalawastu · Plating" loading="lazy"></div><figcaption><b>Kalawastu · Plating</b><small>Foto produk</small></figcaption></figure>
+      <figure data-k="video" class="vid" data-cursor="Putar"><div class="media"><video src="assets/karya/video/penanaman-anrha.mp4" poster="assets/karya/video/penanaman-anrha.jpg" preload="none" playsinline></video><span class="play"><i>&#9654;</i></span></div><figcaption><b>Penanaman pohon · Anrha</b><small>Video · CSR</small></figcaption></figure>
+      <figure data-k="desain"><div class="media"><img src="assets/karya/x/bintaro-open.jpg" alt="We are open · KKA Bintaro" loading="lazy"></div><figcaption><b>We are open · KKA Bintaro</b><small>Desain</small></figcaption></figure>
+      <figure data-k="produk"><div class="media"><img src="assets/karya/x/bubulak-drink.jpg" alt="Minuman · KKA Bubulak" loading="lazy"></div><figcaption><b>Minuman · KKA Bubulak</b><small>Foto produk</small></figcaption></figure>
+      <figure class="logo" data-k="logo"><div class="media"><img src="assets/karya/x/logo-abs.png" alt="Logo Anrha Business Support" loading="lazy"></div><figcaption><b>Anrha Business Support</b><small>Logo</small></figcaption></figure>
+      <figure data-k="desain"><div class="media"><img src="assets/karya/x/summer-billboard.jpg" alt="Billboard · KKA Summer" loading="lazy"></div><figcaption><b>Billboard · KKA Summer</b><small>Desain · Billboard</small></figcaption></figure>
+      <figure data-k="event"><div class="media"><img src="assets/karya/x/rf-kkuwa-1.jpg" alt="Rizky Febian · Kkuwa" loading="lazy"></div><figcaption><b>Rizky Febian · Kkuwa</b><small>Event · Foto</small></figcaption></figure>
+      <figure data-k="produk"><div class="media"><img src="assets/karya/x/bubulak-drink-2.jpg" alt="Minuman · KKA Bubulak" loading="lazy"></div><figcaption><b>Minuman · KKA Bubulak · 2</b><small>Foto produk</small></figcaption></figure>
+      <figure data-k="video" class="vid" data-cursor="Putar"><div class="media"><video src="assets/karya/video/kka-rimba.mp4" poster="assets/karya/video/kka-rimba.jpg" preload="none" playsinline></video><span class="play"><i>&#9654;</i></span></div><figcaption><b>KKA Rimba · Profil</b><small>Video · Profil outlet</small></figcaption></figure>
+      <figure data-k="desain"><div class="media"><img src="assets/karya/x/summer-billboard-2.jpg" alt="Billboard arah · KKA Summer" loading="lazy"></div><figcaption><b>Billboard arah · KKA Summer</b><small>Desain · Billboard</small></figcaption></figure>
+      <figure data-k="produk"><div class="media"><img src="assets/karya/x/ctm-spot.jpg" alt="Suasana malam · KKA CTM" loading="lazy"></div><figcaption><b>Suasana malam · KKA CTM</b><small>Foto · Spot</small></figcaption></figure>
+      <figure class="logo" data-k="logo"><div class="media"><img src="assets/karya/x/logo-breew.png" alt="Logo Breew & Bowl" loading="lazy"></div><figcaption><b>Breew & Bowl</b><small>Logo</small></figcaption></figure>
+      <figure data-k="desain"><div class="media"><img src="assets/karya/x/kkuwa-minizoo.jpg" alt="Papan Mini Zoo · Kkuwa" loading="lazy"></div><figcaption><b>Papan Mini Zoo · Kkuwa</b><small>Desain · Signage</small></figcaption></figure>
+      <figure data-k="event"><div class="media"><img src="assets/karya/x/rf-kkuwa-2.jpg" alt="Penonton Rizky Febian" loading="lazy"></div><figcaption><b>Penonton Rizky Febian</b><small>Event · Foto</small></figcaption></figure>
+      <figure data-k="produk"><div class="media"><img src="assets/karya/x/kkuwa-area-1.jpg" alt="Area Kkuwa malam" loading="lazy"></div><figcaption><b>Area Kkuwa malam</b><small>Foto · Area</small></figcaption></figure>
+      <figure data-k="video" class="vid" data-cursor="Putar"><div class="media"><video src="assets/karya/video/olmo.mp4" poster="assets/karya/video/olmo.jpg" preload="none" playsinline></video><span class="play"><i>&#9654;</i></span></div><figcaption><b>Olmo Bed & Breakfast</b><small>Video · Profil</small></figcaption></figure>
+      <figure data-k="desain"><div class="media"><img src="assets/karya/x/kkuwa-champions.jpg" alt="Champions Night · Kkuwa" loading="lazy"></div><figcaption><b>Champions Night · Kkuwa</b><small>Desain · Event</small></figcaption></figure>
+      <figure data-k="produk"><div class="media"><img src="assets/karya/x/kkuwa-area-2.jpg" alt="Panggung Kkuwa" loading="lazy"></div><figcaption><b>Panggung Kkuwa</b><small>Foto · Area</small></figcaption></figure>
+      <figure class="logo" data-k="logo"><div class="media"><img src="assets/karya/x/logo-findadv.png" alt="Logo Find Adventure" loading="lazy"></div><figcaption><b>Find Adventure</b><small>Logo</small></figcaption></figure>
+      <figure data-k="desain"><div class="media"><img src="assets/karya/x/kkuwa-fifa.jpg" alt="Paket nobar Piala Dunia" loading="lazy"></div><figcaption><b>Paket nobar Piala Dunia</b><small>Desain</small></figcaption></figure>
+      <figure data-k="event"><div class="media"><img src="assets/karya/x/bday-1.jpg" alt="Ulang tahun · Kkuwa" loading="lazy"></div><figcaption><b>Ulang tahun · Kkuwa</b><small>Event · Ulang tahun</small></figcaption></figure>
+      <figure data-k="produk"><div class="media"><img src="assets/karya/x/kreo-kopi.jpg" alt="Kopi · Kopi Kreo" loading="lazy"></div><figcaption><b>Kopi · Kopi Kreo</b><small>Foto produk</small></figcaption></figure>
+      <figure data-k="video" class="vid" data-cursor="Putar"><div class="media"><video src="assets/karya/video/bubulak.mp4" poster="assets/karya/video/bubulak.jpg" preload="none" playsinline></video><span class="play"><i>&#9654;</i></span></div><figcaption><b>KKA Bubulak · Konten</b><small>Video · Reels</small></figcaption></figure>
+      <figure data-k="desain"><div class="media"><img src="assets/karya/x/kkuwa-menu-cover.jpg" alt="Buku menu · Kkuwa" loading="lazy"></div><figcaption><b>Buku menu · Kkuwa</b><small>Desain · Menu</small></figcaption></figure>
+      <figure data-k="produk"><div class="media"><img src="assets/karya/x/kreo-mie.jpg" alt="Mie · Kopi Kreo" loading="lazy"></div><figcaption><b>Mie · Kopi Kreo</b><small>Foto produk</small></figcaption></figure>
+      <figure class="logo" data-k="logo"><div class="media"><img src="assets/karya/x/logo-kreo.png" alt="Logo Kopi Kreo" loading="lazy"></div><figcaption><b>Kopi Kreo</b><small>Logo</small></figcaption></figure>
+      <figure data-k="desain"><div class="media"><img src="assets/karya/x/kreo-nobar.jpg" alt="Jadwal nobar · Kopi Kreo" loading="lazy"></div><figcaption><b>Jadwal nobar · Kopi Kreo</b><small>Desain</small></figcaption></figure>
+      <figure data-k="event"><div class="media"><img src="assets/karya/x/bday-dekor.jpg" alt="Dekor ulang tahun" loading="lazy"></div><figcaption><b>Dekor ulang tahun</b><small>Event · Dekor</small></figcaption></figure>
+      <figure data-k="produk"><div class="media"><img src="assets/karya/x/kreo-burger.jpg" alt="Burger · Kopi Kreo" loading="lazy"></div><figcaption><b>Burger · Kopi Kreo</b><small>Foto produk</small></figcaption></figure>
+      <figure data-k="video" class="vid" data-cursor="Putar"><div class="media"><video src="assets/karya/video/dj-adytia.mp4" poster="assets/karya/video/dj-adytia.jpg" preload="none" playsinline></video><span class="play"><i>&#9654;</i></span></div><figcaption><b>DJ Adytia · Night party</b><small>Video · Motion</small></figcaption></figure>
+      <figure data-k="desain"><div class="media"><img src="assets/karya/x/kreo-livemusic.jpg" alt="Live music · Kopi Kreo" loading="lazy"></div><figcaption><b>Live music · Kopi Kreo</b><small>Desain</small></figcaption></figure>
+      <figure data-k="produk"><div class="media"><img src="assets/karya/x/mku-sate.jpg" alt="Sate · MKU" loading="lazy"></div><figcaption><b>Sate · MKU</b><small>Foto produk</small></figcaption></figure>
+      <figure class="logo" data-k="logo"><div class="media"><img src="assets/karya/x/logo-mku.png" alt="Logo Sate MKU" loading="lazy"></div><figcaption><b>Sate MKU</b><small>Logo</small></figcaption></figure>
+      <figure data-k="desain"><div class="media"><img src="assets/karya/x/mku-ayam.jpg" alt="Promo · MKU" loading="lazy"></div><figcaption><b>Promo · MKU</b><small>Desain</small></figcaption></figure>
+      <figure data-k="event"><div class="media"><img src="assets/karya/x/salsabila-1.jpg" alt="Ulang tahun Salsabila" loading="lazy"></div><figcaption><b>Ulang tahun Salsabila</b><small>Event · Panggung</small></figcaption></figure>
+      <figure data-k="produk"><div class="media"><img src="assets/karya/x/winforest-view.jpg" alt="View Winforest" loading="lazy"></div><figcaption><b>View Winforest</b><small>Foto · Area</small></figcaption></figure>
+      <figure data-k="video" class="vid" data-cursor="Putar"><div class="media"><video src="assets/karya/video/videotron-kkuwa.mp4" poster="assets/karya/video/videotron-kkuwa.jpg" preload="none" playsinline></video><span class="play"><i>&#9654;</i></span></div><figcaption><b>Videotron nobar · Kkuwa</b><small>Video · Videotron</small></figcaption></figure>
+      <figure data-k="desain"><div class="media"><img src="assets/karya/x/sv-carousel-3.jpg" alt="Soundventure · Carousel" loading="lazy"></div><figcaption><b>Soundventure · Carousel</b><small>Desain</small></figcaption></figure>
+      <figure data-k="produk"><div class="media"><img src="assets/karya/x/rimba-menu.jpg" alt="Menu · KKA Rimba" loading="lazy"></div><figcaption><b>Menu · KKA Rimba</b><small>Foto produk</small></figcaption></figure>
+      <figure class="logo" data-k="logo"><div class="media"><img src="assets/karya/x/logo-pgr.png" alt="Logo Puncak Graha Raya" loading="lazy"></div><figcaption><b>Puncak Graha Raya</b><small>Logo</small></figcaption></figure>
+      <figure data-k="desain"><div class="media"><img src="assets/karya/x/sv-carousel-2.jpg" alt="Soundventure · Lineup" loading="lazy"></div><figcaption><b>Soundventure · Lineup</b><small>Desain</small></figcaption></figure>
+      <figure data-k="event"><div class="media"><img src="assets/karya/x/salsabila-2.jpg" alt="Ulang tahun Salsabila" loading="lazy"></div><figcaption><b>Ulang tahun Salsabila · 2</b><small>Event · Tamu</small></figcaption></figure>
+      <figure data-k="video" class="vid" data-cursor="Putar"><div class="media"><video src="assets/karya/video/nobar-videotron.mp4" poster="assets/karya/video/nobar-videotron.jpg" preload="none" playsinline></video><span class="play"><i>&#9654;</i></span></div><figcaption><b>Nobar Piala Dunia · Videotron</b><small>Video · Videotron</small></figcaption></figure>
+      <figure data-k="desain"><div class="media"><img src="assets/karya/x/sv-senja.jpg" alt="Soundventure · Feed senja" loading="lazy"></div><figcaption><b>Soundventure · Feed senja</b><small>Desain</small></figcaption></figure>
+      <figure class="logo" data-k="logo"><div class="media"><img src="assets/karya/x/logo-petualang.png" alt="Logo Petualang Raya" loading="lazy"></div><figcaption><b>Petualang Raya</b><small>Logo</small></figcaption></figure>
+      <figure data-k="desain"><div class="media"><img src="assets/karya/x/winforest-diskon.jpg" alt="Promo · Winforest" loading="lazy"></div><figcaption><b>Promo · Winforest</b><small>Desain</small></figcaption></figure>
+      <figure data-k="event"><div class="media"><img src="assets/karya/x/bubulak-tari.jpg" alt="Tarian · KKA Bubulak" loading="lazy"></div><figcaption><b>Tarian · KKA Bubulak</b><small>Event · Foto</small></figcaption></figure>
+      <figure data-k="video" class="vid" data-cursor="Putar"><div class="media"><video src="assets/karya/video/konten-staff.mp4" poster="assets/karya/video/konten-staff.jpg" preload="none" playsinline></video><span class="play"><i>&#9654;</i></span></div><figcaption><b>POV staff baru</b><small>Video · Reels</small></figcaption></figure>
+      <figure data-k="desain"><div class="media"><img src="assets/karya/x/kimba.jpg" alt="Karakter Kimba & Kimci" loading="lazy"></div><figcaption><b>Karakter Kimba & Kimci</b><small>Desain · Ilustrasi</small></figcaption></figure>
+      <figure data-k="desain"><div class="media"><img src="assets/karya/x/adam-bastian.jpg" alt="Live music · Adam Bastian" loading="lazy"></div><figcaption><b>Live music · Adam Bastian</b><small>Desain</small></figcaption></figure>
+      <figure data-k="event"><div class="media"><img src="assets/karya/x/bubulak-tari-2.jpg" alt="Tarian · KKA Bubulak" loading="lazy"></div><figcaption><b>Tarian · KKA Bubulak · 2</b><small>Event · Foto</small></figcaption></figure>
+      <figure data-k="video" class="vid" data-cursor="Putar"><div class="media"><video src="assets/karya/video/konten-kmb.mp4" poster="assets/karya/video/konten-kmb.jpg" preload="none" playsinline></video><span class="play"><i>&#9654;</i></span></div><figcaption><b>Konten LPK KMB</b><small>Video · Reels</small></figcaption></figure>
+      <figure data-k="desain"><div class="media"><img src="assets/karya/x/dj-adytia.jpg" alt="DJ Adytia Kusuma" loading="lazy"></div><figcaption><b>DJ Adytia Kusuma</b><small>Desain</small></figcaption></figure>
+      <figure data-k="desain"><div class="media"><img src="assets/karya/x/dj-arka.jpg" alt="DJ Arka · Markas" loading="lazy"></div><figcaption><b>DJ Arka · Markas</b><small>Desain</small></figcaption></figure>
+      <figure data-k="event"><div class="media"><img src="assets/karya/x/kkuwa-tari-api.jpg" alt="Tari api · Kkuwa" loading="lazy"></div><figcaption><b>Tari api · Kkuwa</b><small>Event · Foto</small></figcaption></figure>
+      <figure data-k="desain"><div class="media"><img src="assets/karya/x/edukasi-reptil.jpg" alt="Edukasi Reptil · Kkuwa" loading="lazy"></div><figcaption><b>Edukasi Reptil · Kkuwa</b><small>Desain · Reptil</small></figcaption></figure>
+      <figure data-k="desain"><div class="media"><img src="assets/karya/x/edukasi-reptil-2.jpg" alt="Edukasi Reptil · Jadwal" loading="lazy"></div><figcaption><b>Edukasi Reptil · Jadwal</b><small>Desain · Reptil</small></figcaption></figure>
+      <figure data-k="event"><div class="media"><img src="assets/karya/x/kkuwa-tari.jpg" alt="Tarian · Kkuwa" loading="lazy"></div><figcaption><b>Tarian · Kkuwa</b><small>Event · Foto</small></figcaption></figure>
+      <figure data-k="desain"><div class="media"><img src="assets/karya/x/ent-weekly.jpg" alt="Entertainment weekly" loading="lazy"></div><figcaption><b>Entertainment weekly</b><small>Desain</small></figcaption></figure>
+      <figure data-k="desain"><div class="media"><img src="assets/karya/x/glanic.jpg" alt="Live music · Glanic" loading="lazy"></div><figcaption><b>Live music · Glanic</b><small>Desain</small></figcaption></figure>
+      <figure data-k="event"><div class="media"><img src="assets/karya/x/konser-crowd.jpg" alt="Konser · Penonton" loading="lazy"></div><figcaption><b>Konser · Penonton</b><small>Event · Foto</small></figcaption></figure>
+      <figure data-k="desain"><div class="media"><img src="assets/karya/x/triwasta-2.jpg" alt="Live music · Triwasta" loading="lazy"></div><figcaption><b>Live music · Triwasta · 2</b><small>Desain</small></figcaption></figure>
+      <figure data-k="desain"><div class="media"><img src="assets/karya/x/aerobik.jpg" alt="Morning aerobik · Kkuwa" loading="lazy"></div><figcaption><b>Morning aerobik · Kkuwa</b><small>Desain</small></figcaption></figure>
+      <figure data-k="event"><div class="media"><img src="assets/karya/x/konser-gitar.jpg" alt="Konser · Gitaris" loading="lazy"></div><figcaption><b>Konser · Gitaris</b><small>Event · Foto</small></figcaption></figure>
+      <figure data-k="desain"><div class="media"><img src="assets/karya/x/ml-winforest.jpg" alt="Mobile Legends · Winforest" loading="lazy"></div><figcaption><b>Mobile Legends · Winforest</b><small>Desain · Event</small></figcaption></figure>
+      <figure data-k="desain"><div class="media"><img src="assets/karya/x/pentas-halloween.jpg" alt="Pentas Seni · Halloween" loading="lazy"></div><figcaption><b>Pentas Seni · Halloween</b><small>Desain</small></figcaption></figure>
+      <figure data-k="desain"><div class="media"><img src="assets/karya/x/uncle-fest.jpg" alt="Uncle Festival Musik Pelajar" loading="lazy"></div><figcaption><b>Uncle Festival Musik Pelajar</b><small>Desain · Event</small></figcaption></figure>
+    </div>
+    <div class="arsip-more"><button class="btn" id="arsipMore">Tampilkan lebih banyak</button></div>
   </div>
 </section>
 
@@ -1261,7 +1265,7 @@ if(grid&&fl){const figs=[...grid.children];
     b.onclick=()=>{fl.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));cur=k;shown=STEP;apply()}});
   apply();
   figs.forEach((f,n)=>{const v=f.querySelector('video');
-    if(v){v.addEventListener('play',()=>{f.classList.add('playing');grid.querySelectorAll('video').forEach(o=>{if(o!==v)o.pause()})});v.addEventListener('pause',()=>f.classList.remove('playing'));return}
+    if(v){f.addEventListener('click',()=>{if(!v.controls){v.controls=true;v.play()}});v.addEventListener('play',()=>{f.classList.add('playing');grid.querySelectorAll('video').forEach(o=>{if(o!==v)o.pause()})});v.addEventListener('pause',()=>f.classList.remove('playing'));return}
     if(f.classList.contains('logo'))return;
     f.style.cursor='zoom-in';f.addEventListener('click',()=>{list=figs.filter(x=>!x.querySelector('video')&&!x.classList.contains('logo')&&!x.classList.contains('hide'));show(list.indexOf(f))})});
 }
