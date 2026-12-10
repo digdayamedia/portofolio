@@ -183,6 +183,28 @@ nav .btn{padding:.65rem 1.1rem;background:var(--accent);color:var(--bg)}
 .filters button{background:none;border:1px solid var(--line);color:var(--soft);border-radius:99px;padding:.5rem 1.1rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;transition:background .3s,color .3s,border-color .3s}
 .filters button span{color:var(--muted);margin-left:.35rem}
 .filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}.filters button.on span{color:#fbe3d2}
+.folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.6rem 1.3rem}
+.folders[hidden],.arsip[hidden],.crumb[hidden]{display:none}
+.folder{position:relative;background:none;border:0;padding:0;text-align:left;color:inherit;cursor:pointer;padding-top:14px}
+.folder::before{content:"";position:absolute;left:0;top:0;width:42%;height:26px;background:#2f5366;border-radius:10px 10px 0 0;border:1px solid var(--line);border-bottom:0}
+.folder .papers{position:relative;display:block;height:210px;background:#2f5366;border:1px solid var(--line);border-radius:0 12px 0 0;border-bottom:0;overflow:hidden}
+.folder .papers img{position:absolute;width:56%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;border:3px solid #F1EADF;box-shadow:0 8px 20px rgba(0,0,0,.35);top:18px;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.folder .papers img:nth-child(1){left:6%;transform:rotate(-8deg)}
+.folder .papers img:nth-child(2){left:22%;transform:rotate(2deg);z-index:1}
+.folder .papers img:nth-child(3){left:40%;transform:rotate(9deg)}
+.folder.lg .papers img{object-fit:contain;background:#F1EADF;padding:8%}
+.folder .fbody{position:relative;z-index:2;display:block;margin-top:-58px;background:linear-gradient(160deg,var(--accent),#8d4f29);border-radius:4px 4px 12px 12px;padding:1rem 1.1rem 1.05rem;box-shadow:0 -8px 24px rgba(0,0,0,.25);transform-origin:bottom;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.folder .fbody b{display:block;font-weight:500;font-size:1.15rem;color:#fff}
+.folder .fbody small{display:block;margin-top:.25rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;color:#fbe3d2;text-transform:uppercase}
+.folder:hover .fbody,.folder:focus-visible .fbody{transform:perspective(600px) rotateX(-14deg)}
+.folder:hover .papers img:nth-child(1){transform:rotate(-12deg) translateY(-12px)}
+.folder:hover .papers img:nth-child(2){transform:rotate(1deg) translateY(-20px)}
+.folder:hover .papers img:nth-child(3){transform:rotate(13deg) translateY(-12px)}
+.crumb{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.6rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;color:var(--muted)}
+.crumb .back{background:none;border:1px solid var(--line);color:var(--soft);border-radius:99px;padding:.5rem 1.1rem;font:inherit;cursor:pointer;transition:background .3s}
+.crumb .back:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.crumb b{color:var(--accent-t);font-weight:500}.crumb em{font-style:normal;margin-left:auto}
+@media(max-width:640px){.folders{grid-template-columns:1fr 1fr;gap:1.2rem .8rem}.folder .papers{height:130px}.folder .fbody{margin-top:-44px;padding:.75rem .8rem .8rem}.folder .fbody b{font-size:.95rem}.folder .fbody small{font-size:.52rem}}
 .arsip{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.2rem}
 .arsip figure{margin:0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--bg-2);position:relative;display:flex;flex-direction:column}
 .arsip figure.hide{display:none}
@@ -591,13 +613,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
       <p class="label">03 / Arsip karya</p>
       <div class="rv">
         <h2 class="two-tone">Yang pernah<br><em>saya kerjakan.</em></h2>
-        <p>Desain, foto produk, video, dan logo untuk outlet dan event yang saya pegang. Pilih kategori, video bisa langsung diputar.</p>
+        <p>Desain, foto produk, video, dan logo untuk outlet dan event yang saya pegang. Buka foldernya, video bisa langsung diputar.</p>
       </div>
     </div>
-    <div class="filters" id="filters" role="tablist">
-      <button class="on" data-f="all">SEMUA</button><button data-f="event">EVENT</button><button data-f="desain">DESAIN</button><button data-f="produk">FOTO PRODUK</button><button data-f="video">VIDEO</button><button data-f="logo">LOGO</button>
-    </div>
-    <div class="arsip" id="arsipGrid">
+    <div class="folders" id="folders"></div>
+    <div class="crumb" id="arsipCrumb" hidden><button type="button" class="back">&larr; Semua folder</button><span>ARSIP / <b></b></span><em></em></div>
+    <div class="arsip" id="arsipGrid" hidden>
       <figure data-k="video" class="vid" data-cursor="Putar"><div class="media"><video src="assets/karya/video/rimba-drone.mp4" poster="assets/karya/video/rimba-drone.jpg" preload="none" playsinline muted></video><span class="play"><i>&#9654;</i></span></div><figcaption><b>The Origin of Rimba · Drone</b><small>Video · Edit</small></figcaption></figure>
       <figure data-k="event"><div class="media"><img src="assets/rimba/penonton-padat.jpg" alt="Penonton The Origin of Rimba" loading="lazy"></div><figcaption><b>The Origin of Rimba · Penonton</b><small>Event · Hari-H</small></figcaption></figure>
       <figure data-k="event"><div class="media"><img src="assets/rimba/parade-hujan-live.jpg" alt="Parade Hujan tampil di The Origin of Rimba" loading="lazy"></div><figcaption><b>Parade Hujan · Live</b><small>Event · Hari-H</small></figcaption></figure>
@@ -1255,15 +1276,22 @@ document.querySelectorAll('.gal-row').forEach(row=>{const figs=[...row.querySele
 });
 lb.querySelector('.x').onclick=()=>lb.classList.remove('on');lb.querySelector('.pv').onclick=()=>show(i-1);lb.querySelector('.nx').onclick=()=>show(i+1);
 lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('on')});
-const grid=document.getElementById('arsipGrid'),fl=document.getElementById('filters');
+const grid=document.getElementById('arsipGrid'),fl=document.getElementById('folders');
 if(grid&&fl){const figs=[...grid.children];
   const more=document.getElementById('arsipMore'),STEP=18;let cur='all',shown=STEP;
   const apply=()=>{const m=figs.filter(f=>cur==='all'||f.dataset.k===cur);figs.forEach(f=>f.classList.add('hide'));m.forEach((f,i)=>{if(i<shown)f.classList.remove('hide')});
     const left=m.length-shown;more.parentElement.hidden=left<=0;more.textContent='Tampilkan lebih banyak ('+left+' lagi)'};
   more.onclick=()=>{shown+=STEP;apply()};
-  fl.querySelectorAll('button').forEach(b=>{const k=b.dataset.f,c=k==='all'?figs.length:figs.filter(f=>f.dataset.k===k).length;b.insertAdjacentHTML('beforeend','<span>'+c+'</span>');
-    b.onclick=()=>{fl.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));cur=k;shown=STEP;apply()}});
-  apply();
+  const crumb=document.getElementById('arsipCrumb'),top=()=>document.getElementById('arsip').scrollIntoView({behavior:'smooth'});
+  const cats=[['event','Event','Dokumentasi acara'],['desain','Desain','Poster · menu · billboard'],['produk','Foto produk','Makanan · minuman · area'],['video','Video','Profil · reels · highlight'],['logo','Logo','Identitas brand']];
+  const openF=(k,n,c)=>{cur=k;shown=STEP;apply();fl.hidden=true;grid.hidden=false;crumb.hidden=false;crumb.querySelector('b').textContent=n.toUpperCase();crumb.querySelector('em').textContent=c+' FILE';top()};
+  const closeF=()=>{grid.querySelectorAll('video').forEach(v=>v.pause());fl.hidden=false;grid.hidden=true;crumb.hidden=true;more.parentElement.hidden=true;top()};
+  crumb.querySelector('.back').onclick=closeF;
+  cats.forEach(([k,n,d])=>{const m=figs.filter(f=>f.dataset.k===k);if(!m.length)return;
+    const pick=k==='logo'?m.filter(f=>/soundventure|breew|kreo/.test(f.innerHTML)):k==='event'?m.filter(f=>/penonton-padat|parade-hujan|rf-kkuwa-1/.test(f.innerHTML)):m;const src=(pick.length>=3?pick:m).slice(0,3).map(f=>{const im=f.querySelector('img');return im?im.getAttribute('src'):f.querySelector('video').getAttribute('poster')});
+    const b=document.createElement('button');b.type='button';b.className='folder'+(k==='logo'?' lg':'');b.dataset.cursor='Buka';
+    b.innerHTML='<span class="papers">'+src.map(s=>'<img src="'+s+'" alt="" loading="lazy">').join('')+'</span><span class="fbody"><b>'+n+'</b><small>'+m.length+' file · '+d+'</small></span>';
+    b.onclick=()=>openF(k,n,m.length);fl.appendChild(b)});  apply();more.parentElement.hidden=true;
   figs.forEach((f,n)=>{const v=f.querySelector('video');
     if(v){f.addEventListener('click',()=>{if(!v.controls){v.controls=true;v.play()}});v.addEventListener('play',()=>{f.classList.add('playing');grid.querySelectorAll('video').forEach(o=>{if(o!==v)o.pause()})});v.addEventListener('pause',()=>f.classList.remove('playing'));return}
     if(f.classList.contains('logo'))return;
